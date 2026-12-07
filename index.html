@@ -209,6 +209,18 @@
   .pasos-seo .acc{padding:9px 12px;gap:10px}.pasos-seo .acc .ic{width:34px;height:34px;font-size:16px}.pasos-seo .acc b{font-size:14px}.pasos-seo .acc small{font-size:12px}
   .pasos-seo .acc.on{border-color:var(--oro);background:#FFFBF0}
   #explicaSeo{font-size:14.5px;padding:10px 14px;margin-top:10px}
+  .web-lado{position:relative}
+  .reales{position:static}
+  .reales summary{list-style:none;cursor:pointer;text-align:center}
+  .reales summary::-webkit-details-marker{display:none}
+  .reales[open] summary{border-color:var(--terra)}
+  .reales .pop{position:absolute;left:0;right:0;z-index:20;margin-top:6px;background:#fff;border:1.5px solid var(--borde);border-radius:16px;padding:12px;box-shadow:0 24px 50px -20px rgba(20,48,63,.45)}
+  .reales .t{font-size:12px;font-weight:800;letter-spacing:.6px;text-transform:uppercase;color:var(--terra);margin-bottom:6px}
+  .reales .lst{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+  .reales a{display:block;background:#fff;border:1.5px solid var(--borde);border-radius:12px;padding:6px 10px;text-decoration:none;color:var(--noche);font-size:12.5px;line-height:1.25;transition:border-color .2s}
+  .reales a:hover{border-color:var(--terra)}
+  .reales a small{display:block;color:var(--tenue);font-size:11px}
+  .reales a b::after{content:" ↗";color:var(--terra)}
   .seo .caso{margin-top:10px;padding:10px 16px;font-size:13.5px}
   .reparto{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
   .reparto div{border-radius:14px;padding:8px 12px;font-size:12.5px;line-height:1.45;color:var(--gris);background:#fff;border:1px solid var(--borde)}
@@ -763,13 +775,13 @@
           <div><b>Lo hacemos nosotros</b>Título, descripción y datos de cada página para Google, mapa del sitio, versión en inglés y puntaje de cada página.</div>
           <div><b>Lo haces tú (te guiamos)</b>Conectas tu cuenta de Google con un clic y completas tu ficha de Google Maps.</div>
         </div>
-        <div class="caso"><small>Mírala funcionando</small><b>Glamping León Dormido</b> ya tiene su web hecha con HospedAndo, lista para Google: <a href="https://leon-dormido.desarrollandoando.com/" target="_blank" rel="noopener" style="color:#fff;font-weight:700">leon-dormido.desarrollandoando.com</a></div>
+        <div class="caso"><small>Mírala funcionando</small><b>Webs hechas con HospedAndo</b>, listas para Google: <a href="https://leon-dormido.desarrollandoando.com/" target="_blank" rel="noopener" style="color:#fff;font-weight:700">León Dormido</a> · <a href="https://zieloglamping.desarrollandoando.com/" target="_blank" rel="noopener" style="color:#fff;font-weight:700">Zielo</a> · <a href="https://quinta-vacacional-villa-sarita-melgar.desarrollandoando.com/" target="_blank" rel="noopener" style="color:#fff;font-weight:700">Villa Sarita</a> · <a href="https://hostal-agroturistico-guadalupe.desarrollandoando.com/" target="_blank" rel="noopener" style="color:#fff;font-weight:700">Guadalupe</a></div>
       </div>
     </div>
   </section>
 
   <!-- 5 · TU WEB -->
-  <section class="dia" data-cap="Tu página web" data-tit="Tu web sin comisión" data-nota="<b>1 min 30 s.</b> Toca <b>«Ver su web en grande»</b>: es la web de SU alojamiento, con su nombre, su ciudad y su enlace. Bájala despacio (Alojamientos, Experiencias, Cómo llegar) y ciérrala con Esc. Las fotos son de ejemplo según su tipo (finca, glamping, hotel o playa): «aquí van las tuyas». Luego cambia un estilo y pasa a «Celular»: «así reserva tu huésped desde Instagram». Toca «Buscar fechas» y «Reservar»: entra sola al calendario, sin comisión. Luego la calculadora: si tiene pocas reservas, usa <b>«Noches vacías»</b> con sus números («¿cuántas noches se te quedan vacías en un mes normal?»); si ya vende por Booking o Airbnb, usa <b>«Comisiones»</b>. Fotos y precios son de ejemplo: los suyos los carga él.">
+  <section class="dia" data-cap="Tu página web" data-tit="Tu web sin comisión" data-nota="<b>1 min 30 s.</b> Toca <b>«Ver su web en grande»</b>: es la web de SU alojamiento, con su nombre, su ciudad y su enlace. Bájala despacio (Alojamientos, Experiencias, Cómo llegar) y ciérrala con Esc. Si quiere ver webs reales, abre una de las cuatro de abajo (Zielo, Villa Sarita, Guadalupe o León Dormido), según se parezca a su alojamiento. Las fotos son de ejemplo según su tipo (finca, glamping, hotel o playa): «aquí van las tuyas». Luego cambia un estilo y pasa a «Celular»: «así reserva tu huésped desde Instagram». Toca «Buscar fechas» y «Reservar»: entra sola al calendario, sin comisión. Luego la calculadora: si tiene pocas reservas, usa <b>«Noches vacías»</b> con sus números («¿cuántas noches se te quedan vacías en un mes normal?»); si ya vende por Booking o Airbnb, usa <b>«Comisiones»</b>. Fotos y precios son de ejemplo: los suyos los carga él.">
     <div class="rotulo e e1">Tu página web con motor de reservas</div>
     <h2 class="e e2">Tus huéspedes reservan directo. <span class="acento">Sin comisión.</span></h2>
     <div class="web-g">
@@ -781,7 +793,7 @@
         <div class="estilos" id="estilosWeb"><button data-e="clasico" class="on">Clásico</button><button data-e="moderno">Moderno</button><button data-e="natural">Natural</button></div>
         <div class="seg compacto" id="wVista"><button data-v="pc" class="on">💻 Computador</button><button data-v="cel">📱 Celular</button></div>
         <div class="acc-fila"><button class="acc" id="wRecorrer"><b>▶ Recorrer</b></button><button class="acc" id="wBuscar"><b>📅 Buscar fechas</b></button></div>
-        <div class="acc-fila" style="margin-top:8px"><button class="acc" id="wGrande"><b>⛶ Ver su web en grande</b></button></div>
+        <div class="acc-fila" style="margin-top:8px"><button class="acc" id="wGrande"><b>⛶ Ver su web en grande</b></button><details class="reales"><summary class="acc"><b>🌎 Webs reales</b></summary><div class="pop"><div class="t">Hechas con HospedAndo</div><div class="lst"><a href="https://zieloglamping.desarrollandoando.com/" target="_blank" rel="noopener"><b>Zielo Eco Glamping</b><small>Belalcázar</small></a><a href="https://quinta-vacacional-villa-sarita-melgar.desarrollandoando.com/" target="_blank" rel="noopener"><b>Quinta Villa Sarita</b><small>Melgar</small></a><a href="https://hostal-agroturistico-guadalupe.desarrollandoando.com/" target="_blank" rel="noopener"><b>Hostal Agroturístico Guadalupe</b><small>Saboyá</small></a><a href="https://leon-dormido.desarrollandoando.com/" target="_blank" rel="noopener"><b>Glamping León Dormido</b><small>Manizales</small></a></div></div></details></div>
         <div class="tarjeta roi" id="roi">
           <div class="seg compacto" id="kModo"><button data-k="vacias" class="on">Noches vacías</button><button data-k="otas">Comisiones</button></div>
           <div class="solo-vacias">
