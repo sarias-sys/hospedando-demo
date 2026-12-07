@@ -617,6 +617,53 @@
     .capitulo,.reloj,.solo-pc{display:none}
   }
   @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.e,.flota,.apertura h1 .palabra{opacity:1!important;transform:none!important;filter:none!important}.barras i{transform:none}}
+
+  /* ---------- Versión corta (dic 2026): imágenes reales ---------- */
+  .marco-real{background:#fff}
+  .marco-real img{display:block;width:100%;height:auto}
+  .vitrina.real{display:flex;align-items:center}
+  .vitrina.real::after{content:"Web real de un cliente · Zielo Eco Glamping"}
+  .vitrina.real .marco-real{width:100%;transform:perspective(1400px) rotateY(-9deg) rotateX(2deg);box-shadow:0 50px 90px -30px rgba(0,0,0,.7);opacity:0;animation:none}
+  .activa .vitrina.real .marco-real{animation:entra 1s var(--ease) .35s forwards}
+  .vitrina.real .flota.f1{top:-12%;left:-6%}
+  .vitrina.real::after{bottom:-40px;left:0;right:auto}
+  .vitrina.real .flota.f3{bottom:-6%;left:auto;right:-4%}
+  .kpi b:not([data-cuenta]){font-size:clamp(18px,1.7vw,24px)}
+  .fotofondo{isolation:isolate}
+  .fotofondo::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--foto) center/cover;filter:blur(7px) saturate(1.15);opacity:.28;transform:scale(1.05)}
+  .fotofondo::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(100deg,rgba(15,44,63,.92) 0%,rgba(15,44,63,.6) 100%)}
+  .comis{display:grid;grid-template-columns:1.1fr .9fr;gap:34px;margin-top:min(24px,2.6vh);align-items:start}
+  .cifras{display:flex;flex-direction:column;gap:12px}
+  .cifra{display:grid;grid-template-columns:180px 1fr;gap:18px;align-items:center;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:18px;padding:14px 18px;backdrop-filter:blur(6px)}
+  .cifra b{white-space:nowrap;font-size:clamp(28px,2.7vw,42px);font-weight:800;letter-spacing:-1.5px;color:var(--terra2);line-height:1}
+  .cifra.alerta b{color:var(--oro)}
+  .cifra.bien b{color:#6fd39e}
+  .cifra span{font-size:14.5px;line-height:1.5;color:#d6e3ea}
+  .cifra strong{color:#fff}
+  .fuente{font-size:11.5px;color:#8fa9b9;margin-top:2px}
+  .calc .roi{margin-top:0;color:var(--tinta)}
+  .galeria{display:grid;grid-template-columns:1.45fr .55fr;gap:28px;margin-top:min(22px,2.4vh);align-items:start}
+  .marco-real.grande img{cursor:zoom-in;transition:opacity .18s;height:min(calc(100vh - 300px),560px);object-fit:cover;object-position:top}
+  .marco-real.grande img.cambia{opacity:.15}
+  .lista-real{display:flex;flex-direction:column;gap:8px}
+  .lista-real button{text-align:left;background:#fff;border:1.5px solid var(--borde);border-radius:14px;padding:10px 14px;cursor:pointer;font:inherit;color:var(--noche);transition:all .25s var(--ease)}
+  .lista-real button b{display:block;font-size:14.5px}
+  .lista-real button small{color:var(--tenue);font-size:12.5px}
+  .lista-real button.on{border-color:var(--terra);box-shadow:0 14px 30px -16px rgba(200,85,61,.6);transform:translateX(-4px)}
+  .lado-real .boton{margin-top:12px;justify-content:center;width:100%}
+  .incluye-real{list-style:none;margin:14px 0 8px;padding:0;display:grid;gap:6px}
+  .incluye-real li{font-size:13.5px;color:var(--gris);padding-left:22px;position:relative}
+  .incluye-real li::before{content:"✓";position:absolute;left:0;color:var(--verde);font-weight:800}
+  .captura{display:flex;gap:12px;align-items:center;width:100%;margin-top:10px;text-align:left;background:#fff;border:1px solid var(--borde);border-radius:16px;padding:8px;cursor:zoom-in;font:inherit;color:var(--gris);box-shadow:var(--sombra-s);transition:transform .25s var(--ease)}
+  .captura:hover{transform:translateY(-2px)}
+  .captura img{width:150px;border-radius:10px;border:1px solid var(--borde);flex:none;pointer-events:none}
+  .captura span{font-size:12.5px;line-height:1.4;pointer-events:none}
+  .captura b{display:block;color:var(--noche);font-size:13.5px;margin-bottom:2px}
+  .foco{position:fixed;inset:0;z-index:90;background:rgba(10,24,34,.86);display:grid;place-items:center;padding:4vh 4vw;opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s;cursor:zoom-out}
+  .foco.on{opacity:1;visibility:visible}
+  .foco img{max-width:100%;max-height:92vh;border-radius:14px;box-shadow:0 40px 90px -20px rgba(0,0,0,.7)}
+  .foco button{position:absolute;top:18px;right:22px;width:40px;height:40px;border-radius:20px;border:none;background:#fff;font-size:18px;cursor:pointer}
+  @media (max-width:900px){.comis,.galeria{grid-template-columns:1fr}.cifra{grid-template-columns:110px 1fr}.vitrina.real .flota{display:none}}
 </style>
 </head>
 <body>
@@ -636,44 +683,198 @@
 <main class="escena" id="escena">
 
   <!-- 1 · APERTURA -->
-  <section class="dia oscuro apertura" data-cap="Bienvenida" data-tit="Apertura" data-nota="<b>30 s.</b> Saluda por su nombre y pregunta de una vez: <b>«¿cuántas noches se te quedan vacías en un mes normal?»</b>. Anota el número: lo usas en «Tu web» y en los precios. Luego: «hoy te muestro en menos de 10 minutos cómo te llegan más reservas y cómo queda todo en orden». No leas los 4 datos: deja que los vea mientras hablas.">
+  <section class="dia oscuro apertura" data-cap="Bienvenida" data-tit="Apertura" data-nota="<b>30 s.</b> Saluda por su nombre y pregunta: <b>«¿cuánto le pagas hoy a Booking o Airbnb en comisiones?»</b>. Anota la respuesta: la usas en la siguiente. Remata: «hoy te muestro cómo hacer que Google, Maps e Instagram lleven a tu propia web y que esa plata se quede contigo». La web de la derecha es real: Zielo, un glamping de Belalcázar.">
     <div class="rejilla">
       <div>
         <div class="rotulo e e1">Hola, <span data-v="nombre">bienvenido</span></div>
         <h1 id="titular"></h1>
-        <p class="lead e e3">Te encuentran en Google, te escriben por WhatsApp y reservan en tu propia página. Y las reservas, la recepción y los cobros quedan en una sola herramienta, desde el celular o el computador. Hecha en Colombia para hoteles, hostales, glampings y fincas.</p>
+        <p class="lead e e3">Tu propia web con motor de reservas, tu ficha de Google y Maps bien hecha y todo tu alojamiento en un solo panel. Para que te encuentren, reserven directo contigo y <b style="color:var(--crema)">dejes de pagar comisión</b>.</p>
         <div class="kpis e e4">
-          <div class="kpi"><b data-cuenta="0" data-suf=" %">0 %</b><span>de comisión por reserva</span></div>
-          <div class="kpi"><b data-cuenta="24" data-suf=" h">24 h</b><span>Flow responde tu WhatsApp, también de noche</span></div>
-          <div class="kpi"><b data-cuenta="25" data-suf=" min">25 min</b><span>para configurarlo con ayuda de la IA</span></div>
+          <div class="kpi"><b data-cuenta="0" data-suf=" %">0 %</b><span>de comisión en tus reservas directas</span></div>
+          <div class="kpi"><b>Google y Maps</b><span>te asesoramos para que todo lleve a tu web</span></div>
+          <div class="kpi"><b data-cuenta="25" data-suf=" min">25 min</b><span>para dejarlo listo, con ayuda</span></div>
           <div class="kpi"><b data-cuenta="15" data-suf=" días">15 días</b><span>de prueba gratis, sin tarjeta</span></div>
         </div>
         <div class="sello e e5"><i></i><span id="selloTxt">Pruébalo 15 días gratis · sin tarjeta</span></div>
       </div>
-      <div class="vitrina" aria-hidden="true">
+      <div class="vitrina real" aria-hidden="true">
+        <div class="ventana marco-real"><div class="chrome"><i style="background:#E8695C"></i><i style="background:#F1BF4E"></i><i style="background:#5CC26F"></i><span>zieloglamping.desarrollandoando.com</span></div><img src="assets/reales/web-zielo.jpg" alt="" loading="eager"></div>
         <div class="flota f1">
-          <div class="t">Hoy en <span data-v="aloj">tu alojamiento</span></div>
-          <div class="fila"><span>Llegadas</span><span class="pill" style="background:var(--li-f);color:var(--li-t)">3 · check-in listo</span></div>
-          <div class="fila"><span>Salidas</span><span class="pill" style="background:var(--oc-f);color:var(--oc-t)">2</span></div>
-          <div class="fila"><span>Por limpiar</span><span class="pill" style="background:var(--lim-f);color:var(--lim-t)">2</span></div>
-        </div>
-        <div class="flota f2">
-          <div class="t">Cobrado hoy</div>
-          <div class="n">$1.240.000</div>
-          <div class="fila"><span class="mini">Nequi · Transferencia · Datáfono</span></div>
-          <div class="barras"><i style="height:55%"></i><i style="height:80%;animation-delay:.1s"></i><i style="height:40%;animation-delay:.2s"></i></div>
+          <div class="t">Google Maps · tu ficha</div>
+          <div class="fila" style="margin-top:6px"><b>Botón «Sitio web»</b><span class="pill" style="background:#E7F6EC;color:var(--li-t)">→ tu web ✓</span></div>
         </div>
         <div class="flota f3">
-          <div class="t">Nueva reserva · tu página</div>
-          <div class="fila" style="margin-top:6px"><b>Suite · 2 noches</b><span class="pill" style="background:#E7F6EC;color:var(--li-t)">0 % comisión</span></div>
+          <div class="t">Nueva reserva · tu web</div>
+          <div class="fila" style="margin-top:6px"><b>Domo · 2 noches</b><span class="pill" style="background:#E7F6EC;color:var(--li-t)">0 % comisión</span></div>
           <div class="fila"><span class="mini">Pagó por Nequi</span><b>$720.000</b></div>
         </div>
       </div>
     </div>
   </section>
 
+  <!-- 2 · COMISIONES -->
+  <section class="dia oscuro fotofondo" style="--foto:url(assets/reales/web-sarita.jpg)" data-cap="Lo que pagas hoy" data-tit="Comisiones e impuesto" data-nota="<b>1 min.</b> Pon en la calculadora SUS números: reservas por plataforma al mes, valor promedio y comisión. Deja que lea la cifra del año. Sobre el impuesto, dilo tal cual: <b>«está aprobado en primer debate, todavía no es ley»</b>; si pasa, desde 2027 el huésped pagaría 16 % más por reservar en esas plataformas. No asustes: la idea es que la reserva directa sea la opción más barata para el huésped y la más rentable para él.">
+    <div class="rotulo e e1">Lo que te cuestan las plataformas</div>
+    <h2 class="e e2">Cada reserva por Booking o Airbnb <span class="acento">se lleva una tajada</span></h2>
+    <div class="comis">
+      <div class="cifras e e3">
+        <div class="cifra"><b>15–20 %</b><span><strong>de comisión en cada reserva</strong> que llega por una plataforma. Se descuenta de lo que tú cobras.</span></div>
+        <div class="cifra alerta"><b>+16 %</b><span><strong>Nuevo impuesto en camino.</strong> El Congreso aprobó en primer debate (4 de diciembre de 2026) un impuesto del 16 % a las reservas hechas por plataformas como Airbnb y Booking. Lo pagaría el huésped desde 2027, si pasa los debates que faltan.</span></div>
+        <div class="cifra bien"><b>0 %</b><span><strong>En tu propia web.</strong> La reserva directa es toda tuya y, para el huésped, la opción más barata.</span></div>
+        <p class="fuente">Fuentes: La República y Semana, diciembre de 2026. El proyecto aún puede cambiar en el Congreso.</p>
+      </div>
+      <div class="calc e e4">
+        <div class="tarjeta roi" id="roi">
+          <div class="seg compacto" id="kModo"><button data-k="otas" class="on">Comisiones</button><button data-k="vacias">Noches vacías</button></div>
+          <div class="solo-vacias">
+            <div class="deslizador"><div class="t">Noches vacías al mes <span id="vVac">20</span></div><input type="range" id="kVac" min="0" max="300" step="5" value="20"></div>
+            <div class="deslizador"><div class="t">Precio por noche <span id="vNoc">$250.000</span></div><input type="range" id="kNoc" min="50000" max="1500000" step="10000" value="250000"></div>
+          </div>
+          <div class="solo-otas">
+            <div class="deslizador"><div class="t">Reservas por plataformas al mes <span id="vRes">10</span></div><input type="range" id="kRes" min="0" max="60" value="10"></div>
+            <div class="deslizador"><div class="t">Valor promedio por reserva <span id="vVal">$350.000</span></div><input type="range" id="kVal" min="100000" max="2000000" step="10000" value="350000"></div>
+            <div class="deslizador"><div class="t">Comisión que pagas hoy <span id="vCom">15 %</span></div><input type="range" id="kCom" min="0" max="30" value="15"></div>
+          </div>
+          <div class="fuga"><div class="big" id="kTotal">$0<small> /mes</small></div><p id="kTexto"></p></div>
+        </div>
+        <p class="mini" style="margin-top:8px;color:#9fb6c4">El cálculo usa tus números. No es una promesa de ventas.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3 · WEBS REALES -->
+  <section class="dia" data-cap="Tu web propia" data-tit="Webs reales" data-nota="<b>1 min 30 s.</b> Son webs reales de clientes. Toca la que más se parezca a su alojamiento (finca, glamping, hostal) y ábrela con <b>«Abrir la web»</b> si hay tiempo: que vea el buscador de fechas y el botón de WhatsApp. Remata: «la tuya queda igual, con tus fotos, tu nombre y tus precios, y se configura en una tarde».">
+    <div class="rotulo e e1">Tu web propia con motor de reservas</div>
+    <h2 class="e e2">Así se ven las webs de <span class="acento">nuestros clientes</span></h2>
+    <div class="galeria">
+      <div class="ventana marco-real grande e e3">
+        <div class="chrome"><i style="background:#E8695C"></i><i style="background:#F1BF4E"></i><i style="background:#5CC26F"></i><span id="rUrl">zieloglamping.desarrollandoando.com</span></div>
+        <img id="rImg" src="assets/reales/web-zielo.jpg" alt="Web real de Zielo Eco Glamping" data-foto>
+      </div>
+      <div class="lado-real e e4">
+        <div class="lista-real" id="rLista"></div>
+        <a class="boton" id="rAbrir" href="https://zieloglamping.desarrollandoando.com/" target="_blank" rel="noopener">Abrir la web ↗</a>
+        <ul class="incluye-real">
+          <li>Buscador de fechas y reserva en línea</li>
+          <li>Pago por transferencia, Nequi o en el alojamiento</li>
+          <li>Botón de WhatsApp y versión en inglés</li>
+          <li>Lista para Google desde el primer día</li>
+        </ul>
+        <p class="mini">La de <span data-v="aloj">tu alojamiento</span> queda igual: con tus fotos, tu nombre y tus precios.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4 · GOOGLE -->
+  <section class="dia" data-cap="Google y Maps" data-tit="Google y Maps llevan a tu web" data-nota="<b>1 min 30 s.</b> Pregunta: «¿qué pasa hoy cuando alguien toca Sitio web en tu ficha de Google?» (muchos llevan a Facebook o a Booking). Toca los pasos en orden: cada uno se ilumina en el resultado. Remata: <b>«te acompañamos a dejar tu ficha con las mejores prácticas y a que todo lleve a tu web»</b>. Sé honesto: Google tarda semanas y nadie garantiza el primer lugar. La captura de abajo es el panel real.">>
+    <div class="rotulo e e1">Google y Google Maps · te acompañamos</div>
+    <h2 class="e e2">Que Google y Maps <span class="acento">lleven a tu web</span>, no a las plataformas</h2>
+    <div class="seo">
+      <div class="e e3">
+        <div class="tarjeta serp" aria-hidden="true">
+          <div class="q"><b id="gQ">glamping en tu zona</b><i>Buscar</i></div>
+          <div class="tabs"><span>Todo</span><span>Maps</span><span>Imágenes</span><span>Hoteles</span></div>
+          <div class="r mapa" id="gMapa"><div class="pin">📍</div><div><b data-v="aloj">Tu alojamiento</b><small id="gMapaTxt">Glamping · Sitio web · Cómo llegar</small></div></div>
+          <div class="r" id="gWeb">
+            <div class="u"><i>H</i><div><span data-v="aloj">Tu alojamiento</span><small id="gUrl">tu-alojamiento.desarrollandoando.com</small></div></div>
+            <div class="t" id="gTit">Tu alojamiento · Glamping en tu zona</div>
+            <div class="d" id="gDesc">Reserva directo en nuestra web, sin intermediarios. Mira fotos, servicios y qué está libre en tus fechas.</div>
+            <div class="ext"><span>Alojamientos</span><span>Cómo llegar</span><span>Mi reserva</span><span id="gEn">English</span></div>
+          </div>
+          <div class="r" id="gBlog">
+            <div class="u"><i>H</i><div><span data-v="aloj">Tu alojamiento</span><small id="gUrlBlog">…/blog</small></div></div>
+            <div class="t" id="gBlogTit">Qué hacer en tu zona: planes cerca de nosotros</div>
+          </div>
+          <p class="mini" style="margin-top:8px;font-family:Manrope,sans-serif">Resultado de ejemplo. Google decide el orden: nadie puede garantizar el primer lugar.</p>
+        </div>
+      </div>
+      <div class="e e4">
+        <div class="pasos-seo" id="pasosSeo"></div>
+        <div class="explica" id="explicaSeo" style="min-height:58px"><b>Te asesoramos</b> para dejar tu ficha de Google Maps y tu perfil de empresa con las mejores prácticas, y que cada búsqueda termine <b>en tu web</b>. Toca cada paso.</div>
+        <button class="captura" data-foto="assets/reales/panel-google.jpg"><img src="assets/reales/panel-google.jpg" alt=""><span><b>📸 El panel real · Aparecer en Google</b>Cada página con su puntaje y qué corregir para salir mejor en Google.</span></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7 · CALENDARIO -->
+  <section class="dia" data-cap="Tu panel" data-tit="Calendario y panel real" data-nota="<b>1 min 30 s.</b> Señala los colores por origen. Toca «Llega una reserva de tu página» y luego «Intentar una reserva cruzada»: ese <b>«no se puede»</b> es lo que más tranquiliza. Remata: «nunca más dos huéspedes para la misma cama». Si vende en Booking o Airbnb, señala la tarjeta del <b>channel manager</b>: «es el puente entre este calendario y tus plataformas; cuesta $50.000 más al mes y se acaban las dobles reservas». Las OTAs siguen cobrando su comisión.">
+    <div class="rotulo e e1">Reservas y calendario</div>
+    <h2 class="e e2">Todo <span class="acento" data-v="aloj">tu alojamiento</span> en un solo calendario</h2>
+    <div class="dos">
+      <div class="ventana e e3">
+        <div class="chrome"><i style="background:#E8695C"></i><i style="background:#F1BF4E"></i><i style="background:#5CC26F"></i><span>hoteles.desarrollandoando.com</span></div>
+        <div class="app" style="height:min(430px,calc(100vh - 330px));min-height:330px">
+          <aside><div class="h"><i></i>HospedAndo</div><a>Inicio</a><a class="on">Calendario</a><a>Reservas</a><a>Recepción</a><a>Limpieza</a><a>Reportes</a><a>Mi página</a><div class="hotel"><span data-v="aloj">Tu alojamiento</span>▾</div></aside>
+          <main>
+            <div class="top"><b>Calendario · diciembre</b><span class="busca">Buscar huésped o reserva</span></div>
+            <div class="cal"><table id="tablaCal"></table></div>
+            <div class="leyenda"><span><i style="background:var(--pagina)"></i>Tu página</span><span><i style="background:var(--booking)"></i>Booking</span><span><i style="background:var(--airbnb)"></i>Airbnb</span><span><i style="background:var(--wa)"></i>WhatsApp / teléfono</span></div>
+          </main>
+        </div>
+      </div>
+      <div class="acciones e e4">
+        <button class="acc" id="cNueva"><span class="ic" style="background:#E7F6EC">🌐</span><span><b>Llega una reserva de tu página</b><small>Entra sola al calendario, sin comisión</small></span></button>
+        <button class="acc" id="cChoque"><span class="ic" style="background:#FBE9E5">⚠️</span><span><b>Intentar una reserva cruzada</b><small>Misma habitación, mismas noches</small></span></button>
+        <button class="acc" id="cMover"><span class="ic" style="background:#EAF0FD">↔️</span><span><b>Cambiar de habitación</b><small>En el sistema se arrastra; aquí, con un toque</small></span></button>
+        <div class="aviso" id="cAviso"></div>
+        <button class="captura" data-foto="assets/reales/panel-hoy.jpg"><img src="assets/reales/panel-hoy.jpg" alt=""><span><b>📸 Así se ve el panel real</b>Recepción del día: llegadas, salidas, saldos y pendientes.</span></button>
+        <div class="acc" style="cursor:default;align-items:flex-start"><span class="ic" style="background:#FFF4E5">🔄</span><span><b>¿Vendes en Booking o Airbnb? Channel manager</b><small>Opcional, +$50.000 al mes. Conecta tus plataformas a este calendario: sus reservas entran solas y, cuando alguien reserva en una, la noche se cierra al instante en todas (y en tu web). Precios y cupos se cambian aquí una sola vez.</small></span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 9 · PRECIOS -->
+  <section class="dia" data-cap="Precios" data-tit="Planes y precios" data-nota="<b>1 min 30 s.</b> Su plan ya viene resaltado si lo personalizaste. Muestra mensual y luego «Anual: pagas 10, usas 12». Remata con el medidor: sale con lo que pusiste en la calculadora de «Tu web» («con N noches más al mes» o «con N reservas directas al mes, el plan se paga solo»). Si es de Caldas, aparece la oferta de 6 meses. Si vende en Booking o Airbnb, toca «Sí, conectarlas»: suma el channel manager ($50.000 al mes por propiedad, sin descuento semestral ni anual).">
+    <div class="rotulo e e1">Planes y precios</div>
+    <h2 class="e e2">Pagas según tu tamaño, <span class="acento">no según lo que vendes</span></h2>
+    <div class="planes e e3" id="planes"></div>
+    <div class="controles">
+      <div class="e e4">
+        <div class="ctrl"><div class="t">¿Cuántas habitaciones, cabañas o carpas? <span id="pUniTxt">8</span></div><input type="range" id="pUni" min="1" max="45" value="8"></div>
+        <div class="ctrl"><div class="t">¿Quién responde tu WhatsApp?</div><div class="seg" id="pModo"><button data-m="panel" class="on">Panel<small>Respondo yo</small></button><button data-m="conversa">Conversa<small>Responde Flow</small></button></div></div>
+        <div class="ctrl"><div class="t">¿Vendes también en Booking, Airbnb o Expedia?</div><div class="seg" id="pCm"><button data-c="no" class="on">Solo directo<small>sin channel manager</small></button><button data-c="si">Sí, conectarlas<small>channel manager +$50.000/mes</small></button></div></div>
+        <div class="ctrl"><div class="t">¿Cómo quieres pagar?</div><div class="seg" id="pPago"><button data-p="mes" class="on">Mensual<small>sin permanencia</small></button><button data-p="sem">Semestral<small>10 % menos</small></button><button data-p="anual">Anual<small>pagas 10, usas 12</small></button></div></div>
+        <div class="ctrl" style="display:flex;gap:18px;align-items:center;flex-wrap:wrap">
+          <div style="flex:1;min-width:200px"><div class="t">Propiedades <span id="pPropTxt">1</span></div><input type="range" id="pProp" min="1" max="5" value="1"></div>
+          <label class="check"><input type="checkbox" id="pCaldas"> Estoy en Caldas</label>
+        </div>
+        <div class="incluye"><span>Página con motor de reservas</span><span>Calendario sin cruces</span><span>Recepción y cobros</span><span>Check-in en línea</span><span>TRA, SIRE y RNT</span><span>Cupones y tarjetas de regalo</span><span>Limpieza y mantenimiento</span><span>Roles para tu equipo</span><span>Soporte lun-vie 8 a 18</span></div>
+      </div>
+      <div class="total e e5" id="pTotal"></div>
+    </div>
+  </section>
+
+  <!-- 11 · CIERRE -->
+  <section class="dia oscuro cierre" data-cap="Empieza hoy" data-tit="Cierre" data-nota="<b>Cierre.</b> No preguntes «¿qué te pareció?». Pregunta: <b>«¿la creamos ahora?»</b>. Que escanee el QR con su celular o toque el botón. En esta misma llamada: cargan las habitaciones, publican la página y, antes de colgar, pone el enlace en su Instagram y en su perfil de Google. Sin ese paso no le llega nadie.">
+    <div class="rejilla">
+      <div>
+        <div class="rotulo e e1">Empieza hoy</div>
+        <h1 class="e e2">¿Creamos la cuenta de <span class="acento" data-v="aloj">tu alojamiento</span> ahora mismo?</h1>
+        <p class="lead e e3">Toma un minuto y no pide tarjeta. En esta misma llamada cargamos tus habitaciones y tarifas, publicamos tu página y pones el enlace en tu Instagram y en tu perfil de Google. Así empiezan a llegar las reservas.</p>
+        <div class="botones e e4">
+          <a class="boton" id="ctaCrear" href="https://hoteles.desarrollandoando.com/crear-cuenta" target="_blank" rel="noopener">Crear mi cuenta gratis →</a>
+          <a class="boton sec" id="ctaAgendar" href="https://hoteles.desarrollandoando.com/agendar" target="_blank" rel="noopener">Agendar otra videollamada</a>
+        </div>
+        <div class="faq e e5">
+          <details><summary>¿Sirve para mi glamping, finca u hostal?</summary><p>Sí. Cada carpa, cabaña o habitación tiene su espacio en el calendario y en tu página.</p></details>
+          <details><summary>¿Hay que instalar algo?</summary><p>No. Funciona en el navegador del celular o del computador.</p></details>
+          <details><summary>¿Me piden la clave del SIRE?</summary><p>Nunca. Los datos se toman en el check-in y el reporte te muestra lo pendiente.</p></details>
+          <details><summary>¿Qué pasa cuando termina la prueba?</summary><p>Si no eliges plan, el día 16 puedes ver tu información pero no cambiarla, y la página deja de recibir reservas. Guardamos tus datos 30 días.</p></details>
+          <details><summary>¿Hay permanencia?</summary><p>No en los planes mensuales. Pasas de Panel a Conversa cuando quieras.</p></details>
+          <details><summary>¿Y si tengo dudas después?</summary><p>Soporte de lunes a viernes de 8:00 a 18:00, manual paso a paso y hola@desarrollandoando.com.</p></details>
+        </div>
+      </div>
+      <div class="qr e e3">
+        <div class="cod" id="qr" role="img" aria-label="Código QR para crear la cuenta"></div>
+        <b>Escanéalo con tu celular</b>
+        <small>y crea tu cuenta en un minuto</small>
+      </div>
+    </div>
+  </section>
+
+  <div hidden>
   <!-- 2 · ANTES Y DESPUÉS -->
-  <section class="dia" data-cap="Lo que te resuelve" data-tit="Antes y después" data-nota="<b>1 min.</b> Pídele que arrastre la manija (o arrástrala tú despacio). Luego pregunta: «¿cuál de estas te pasa hoy?» y toca su respuesta abajo. Escucha más de lo que hablas.">
+  <section class="dia-oculta" data-cap="Lo que te resuelve" data-tit="Antes y después" data-nota="<b>1 min.</b> Pídele que arrastre la manija (o arrástrala tú despacio). Luego pregunta: «¿cuál de estas te pasa hoy?» y toca su respuesta abajo. Escucha más de lo que hablas.">
     <div class="rotulo e e1">Antes y después</div>
     <h2 class="e e2">Del cuaderno a <span class="acento">todo en orden</span></h2>
     <div class="comparar e e3" id="comparar">
@@ -725,7 +926,7 @@
   </section>
 
   <!-- 3 · MÁS HUÉSPEDES -->
-  <section class="dia" data-cap="Más huéspedes" data-tit="Cómo te llegan más clientes" data-nota="<b>1 min 30 s.</b> Antes de tocar nada pregunta: «¿por dónde te llegan hoy las reservas?». Toca solo los canales que hoy <b>no</b> usa: cada uno suma una reserva de ejemplo. Cierra con el caso de León Dormido y con «tu parte»: si no comparte el enlace, no llega nadie. No prometas cifras.">
+  <section class="dia-oculta" data-cap="Más huéspedes" data-tit="Cómo te llegan más clientes" data-nota="<b>1 min 30 s.</b> Antes de tocar nada pregunta: «¿por dónde te llegan hoy las reservas?». Toca solo los canales que hoy <b>no</b> usa: cada uno suma una reserva de ejemplo. Cierra con el caso de León Dormido y con «tu parte»: si no comparte el enlace, no llega nadie. No prometas cifras.">
     <div class="rotulo e e1">Más huéspedes</div>
     <h2 class="e e2">Más reservas para <span class="acento" data-v="aloj">tu alojamiento</span>: te encuentran, te escriben y reservan</h2>
     <div class="clientes">
@@ -745,43 +946,8 @@
     </div>
   </section>
 
-  <!-- 4 · GOOGLE -->
-  <section class="dia" data-cap="Te encuentran en Google" data-tit="Posicionamiento en Google" data-nota="<b>1 min 30 s.</b> Pregunta: «¿qué escribe en Google alguien que busca dónde dormir en su zona?». Toca los pasos en orden: cada uno se ilumina en el resultado de ejemplo. Remata con la web real de León Dormido (ábrela si hay tiempo). Sé honesto: Google tarda semanas en mover a alguien y <b>nadie puede garantizar el primer lugar</b>; lo que sí garantizamos es que la web sale bien hecha para Google.">
-    <div class="rotulo e e1">Posicionamiento en Google · SEO</div>
-    <h2 class="e e2">Que te encuentren <span class="acento">en Google</span></h2>
-    <div class="seo">
-      <div class="e e3">
-        <div class="tarjeta serp" aria-hidden="true">
-          <div class="q"><b id="gQ">glamping en tu zona</b><i>Buscar</i></div>
-          <div class="tabs"><span>Todo</span><span>Maps</span><span>Imágenes</span><span>Hoteles</span></div>
-          <div class="r mapa" id="gMapa"><div class="pin">📍</div><div><b data-v="aloj">Tu alojamiento</b><small id="gMapaTxt">Glamping · Sitio web · Cómo llegar</small></div></div>
-          <div class="r" id="gWeb">
-            <div class="u"><i>H</i><div><span data-v="aloj">Tu alojamiento</span><small id="gUrl">tu-alojamiento.desarrollandoando.com</small></div></div>
-            <div class="t" id="gTit">Tu alojamiento · Glamping en tu zona</div>
-            <div class="d" id="gDesc">Reserva directo en nuestra web, sin intermediarios. Mira fotos, servicios y qué está libre en tus fechas.</div>
-            <div class="ext"><span>Alojamientos</span><span>Cómo llegar</span><span>Mi reserva</span><span id="gEn">English</span></div>
-          </div>
-          <div class="r" id="gBlog">
-            <div class="u"><i>H</i><div><span data-v="aloj">Tu alojamiento</span><small id="gUrlBlog">…/blog</small></div></div>
-            <div class="t" id="gBlogTit">Qué hacer en tu zona: planes cerca de nosotros</div>
-          </div>
-          <p class="mini" style="margin-top:8px;font-family:Manrope,sans-serif">Resultado de ejemplo. Google decide el orden: nadie puede garantizar el primer lugar.</p>
-        </div>
-      </div>
-      <div class="e e4">
-        <div class="pasos-seo" id="pasosSeo"></div>
-        <div class="explica" id="explicaSeo" style="min-height:58px">Toca cada paso y mira <b>dónde aparece</b> en Google.</div>
-        <div class="reparto">
-          <div><b>Lo hacemos nosotros</b>Título, descripción y datos de cada página para Google, mapa del sitio, versión en inglés y puntaje de cada página.</div>
-          <div><b>Lo haces tú (te guiamos)</b>Conectas tu cuenta de Google con un clic y completas tu ficha de Google Maps.</div>
-        </div>
-        <div class="caso"><small>Mírala funcionando</small><b>Webs hechas con HospedAndo</b>, listas para Google: <a href="https://leon-dormido.desarrollandoando.com/" target="_blank" rel="noopener" style="color:#fff;font-weight:700">León Dormido</a> · <a href="https://zieloglamping.desarrollandoando.com/" target="_blank" rel="noopener" style="color:#fff;font-weight:700">Zielo</a> · <a href="https://quinta-vacacional-villa-sarita-melgar.desarrollandoando.com/" target="_blank" rel="noopener" style="color:#fff;font-weight:700">Villa Sarita</a> · <a href="https://hostal-agroturistico-guadalupe.desarrollandoando.com/" target="_blank" rel="noopener" style="color:#fff;font-weight:700">Guadalupe</a></div>
-      </div>
-    </div>
-  </section>
-
   <!-- 5 · TU WEB -->
-  <section class="dia" data-cap="Tu página web" data-tit="Tu web sin comisión" data-nota="<b>1 min 30 s.</b> Toca <b>«Ver su web en grande»</b>: es la web de SU alojamiento, con su nombre, su ciudad y su enlace. Bájala despacio (Alojamientos, Experiencias, Cómo llegar) y ciérrala con Esc. Si quiere ver webs reales, abre una de las cuatro de abajo (Zielo, Villa Sarita, Guadalupe o León Dormido), según se parezca a su alojamiento. Las fotos son de ejemplo según su tipo (finca, glamping, hotel o playa): «aquí van las tuyas». Luego cambia un estilo y pasa a «Celular»: «así reserva tu huésped desde Instagram». Toca «Buscar fechas» y «Reservar»: entra sola al calendario, sin comisión. Luego la calculadora: si tiene pocas reservas, usa <b>«Noches vacías»</b> con sus números («¿cuántas noches se te quedan vacías en un mes normal?»); si ya vende por Booking o Airbnb, usa <b>«Comisiones»</b>. Fotos y precios son de ejemplo: los suyos los carga él.">
+  <section class="dia-oculta" data-cap="Tu página web" data-tit="Tu web sin comisión" data-nota="<b>1 min 30 s.</b> Toca <b>«Ver su web en grande»</b>: es la web de SU alojamiento, con su nombre, su ciudad y su enlace. Bájala despacio (Alojamientos, Experiencias, Cómo llegar) y ciérrala con Esc. Si quiere ver webs reales, abre una de las cuatro de abajo (Zielo, Villa Sarita, Guadalupe o León Dormido), según se parezca a su alojamiento. Las fotos son de ejemplo según su tipo (finca, glamping, hotel o playa): «aquí van las tuyas». Luego cambia un estilo y pasa a «Celular»: «así reserva tu huésped desde Instagram». Toca «Buscar fechas» y «Reservar»: entra sola al calendario, sin comisión. Luego la calculadora: si tiene pocas reservas, usa <b>«Noches vacías»</b> con sus números («¿cuántas noches se te quedan vacías en un mes normal?»); si ya vende por Booking o Airbnb, usa <b>«Comisiones»</b>. Fotos y precios son de ejemplo: los suyos los carga él.">
     <div class="rotulo e e1">Tu página web con motor de reservas</div>
     <h2 class="e e2">Tus huéspedes reservan directo. <span class="acento">Sin comisión.</span></h2>
     <div class="web-g">
@@ -794,26 +960,13 @@
         <div class="seg compacto" id="wVista"><button data-v="pc" class="on">💻 Computador</button><button data-v="cel">📱 Celular</button></div>
         <div class="acc-fila"><button class="acc" id="wRecorrer"><b>▶ Recorrer</b></button><button class="acc" id="wBuscar"><b>📅 Buscar fechas</b></button></div>
         <div class="acc-fila" style="margin-top:8px"><button class="acc" id="wGrande"><b>⛶ Ver su web en grande</b></button><details class="reales"><summary class="acc"><b>🌎 Webs reales</b></summary><div class="pop"><div class="t">Hechas con HospedAndo</div><div class="lst"><a href="https://zieloglamping.desarrollandoando.com/" target="_blank" rel="noopener"><b>Zielo Eco Glamping</b><small>Belalcázar</small></a><a href="https://quinta-vacacional-villa-sarita-melgar.desarrollandoando.com/" target="_blank" rel="noopener"><b>Quinta Villa Sarita</b><small>Melgar</small></a><a href="https://hostal-agroturistico-guadalupe.desarrollandoando.com/" target="_blank" rel="noopener"><b>Hostal Agroturístico Guadalupe</b><small>Saboyá</small></a><a href="https://leon-dormido.desarrollandoando.com/" target="_blank" rel="noopener"><b>Glamping León Dormido</b><small>Manizales</small></a></div></div></details></div>
-        <div class="tarjeta roi" id="roi">
-          <div class="seg compacto" id="kModo"><button data-k="vacias" class="on">Noches vacías</button><button data-k="otas">Comisiones</button></div>
-          <div class="solo-vacias">
-            <div class="deslizador"><div class="t">Noches vacías al mes <span id="vVac">20</span></div><input type="range" id="kVac" min="0" max="300" step="5" value="20"></div>
-            <div class="deslizador"><div class="t">Precio por noche <span id="vNoc">$250.000</span></div><input type="range" id="kNoc" min="50000" max="1500000" step="10000" value="250000"></div>
-          </div>
-          <div class="solo-otas">
-            <div class="deslizador"><div class="t">Reservas por plataformas al mes <span id="vRes">10</span></div><input type="range" id="kRes" min="0" max="60" value="10"></div>
-            <div class="deslizador"><div class="t">Valor promedio por reserva <span id="vVal">$350.000</span></div><input type="range" id="kVal" min="100000" max="2000000" step="10000" value="350000"></div>
-            <div class="deslizador"><div class="t">Comisión que pagas hoy <span id="vCom">15 %</span></div><input type="range" id="kCom" min="0" max="30" value="15"></div>
-          </div>
-          <div class="fuga"><div class="big" id="kTotal">$0<small> /mes</small></div><p id="kTexto"></p></div>
-        </div>
         <p class="mini" style="margin-top:6px">Web de ejemplo con fotos de muestra: en la tuya van tus fotos, tus precios y tus textos. El cálculo usa tus números: no es una promesa de ventas.</p>
       </div>
     </div>
   </section>
 
   <!-- 6 · FLOW -->
-  <section class="dia oscuro" data-cap="WhatsApp con IA" data-tit="Flow" data-nota="<b>45 s.</b> Toca «Ver a Flow en acción» y deja que corra en silencio unos segundos. Aclara: es el plan Conversa; en Panel respondes tú y la plataforma te deja los mensajes listos. La conversación y las tarifas son de ejemplo.">
+  <section class="dia-oculta oscuro" data-cap="WhatsApp con IA" data-tit="Flow" data-nota="<b>45 s.</b> Toca «Ver a Flow en acción» y deja que corra en silencio unos segundos. Aclara: es el plan Conversa; en Panel respondes tú y la plataforma te deja los mensajes listos. La conversación y las tarifas son de ejemplo.">
     <div class="dos" style="grid-template-columns:auto 1fr;gap:56px;align-items:center;margin-top:0">
       <div class="e e3">
         <div class="wa"><div class="cab"><i>H</i><div><b data-v="aloj">Tu alojamiento</b><small>Flow · responde al instante</small></div></div>
@@ -834,63 +987,16 @@
     </div>
   </section>
 
-  <!-- 7 · CALENDARIO -->
-  <section class="dia" data-cap="Reservas" data-tit="Calendario" data-nota="<b>1 min 30 s.</b> Señala los colores por origen. Toca «Llega una reserva de tu página» y luego «Intentar una reserva cruzada»: ese <b>«no se puede»</b> es lo que más tranquiliza. Remata: «nunca más dos huéspedes para la misma cama». Si vende en Booking o Airbnb, señala la tarjeta del <b>channel manager</b>: «es el puente entre este calendario y tus plataformas; cuesta $50.000 más al mes y se acaban las dobles reservas». Las OTAs siguen cobrando su comisión.">
-    <div class="rotulo e e1">Reservas y calendario</div>
-    <h2 class="e e2">Todo <span class="acento" data-v="aloj">tu alojamiento</span> en un solo calendario</h2>
-    <div class="dos">
-      <div class="ventana e e3">
-        <div class="chrome"><i style="background:#E8695C"></i><i style="background:#F1BF4E"></i><i style="background:#5CC26F"></i><span>hoteles.desarrollandoando.com</span></div>
-        <div class="app" style="height:min(430px,calc(100vh - 330px));min-height:330px">
-          <aside><div class="h"><i></i>HospedAndo</div><a>Inicio</a><a class="on">Calendario</a><a>Reservas</a><a>Recepción</a><a>Limpieza</a><a>Reportes</a><a>Mi página</a><div class="hotel"><span data-v="aloj">Tu alojamiento</span>▾</div></aside>
-          <main>
-            <div class="top"><b>Calendario · diciembre</b><span class="busca">Buscar huésped o reserva</span></div>
-            <div class="cal"><table id="tablaCal"></table></div>
-            <div class="leyenda"><span><i style="background:var(--pagina)"></i>Tu página</span><span><i style="background:var(--booking)"></i>Booking</span><span><i style="background:var(--airbnb)"></i>Airbnb</span><span><i style="background:var(--wa)"></i>WhatsApp / teléfono</span></div>
-          </main>
-        </div>
-      </div>
-      <div class="acciones e e4">
-        <button class="acc" id="cNueva"><span class="ic" style="background:#E7F6EC">🌐</span><span><b>Llega una reserva de tu página</b><small>Entra sola al calendario, sin comisión</small></span></button>
-        <button class="acc" id="cChoque"><span class="ic" style="background:#FBE9E5">⚠️</span><span><b>Intentar una reserva cruzada</b><small>Misma habitación, mismas noches</small></span></button>
-        <button class="acc" id="cMover"><span class="ic" style="background:#EAF0FD">↔️</span><span><b>Cambiar de habitación</b><small>En el sistema se arrastra; aquí, con un toque</small></span></button>
-        <div class="aviso" id="cAviso"></div>
-        <div class="acc" style="cursor:default;align-items:flex-start"><span class="ic" style="background:#FFF4E5">🔄</span><span><b>¿Vendes en Booking o Airbnb? Channel manager</b><small>Opcional, +$50.000 al mes. Conecta tus plataformas a este calendario: sus reservas entran solas y, cuando alguien reserva en una, la noche se cierra al instante en todas (y en tu web). Precios y cupos se cambian aquí una sola vez.</small></span></div>
-      </div>
-    </div>
-  </section>
-
   <!-- 8 · HUÉSPED -->
-  <section class="dia" data-cap="Recepción" data-tit="Recorrido del huésped" data-nota="<b>1 min.</b> Recorre los 5 pasos con «Siguiente». En el 2 resalta: «firma desde su celular». En el 5: «nunca te pedimos la clave del SIRE».">
+  <section class="dia-oculta" data-cap="Recepción" data-tit="Recorrido del huésped" data-nota="<b>1 min.</b> Recorre los 5 pasos con «Siguiente». En el 2 resalta: «firma desde su celular». En el 5: «nunca te pedimos la clave del SIRE».">
     <div class="rotulo e e1">Recepción y check-in en línea</div>
     <h2 class="e e2">Del enlace de bienvenida <span class="acento">al reporte del SIRE</span></h2>
     <div class="linea-t e e3" id="linea"><div class="avance" id="avance"></div></div>
     <div class="escenario" id="escenario"></div>
   </section>
 
-  <!-- 9 · PRECIOS -->
-  <section class="dia" data-cap="Precios" data-tit="Planes y precios" data-nota="<b>1 min 30 s.</b> Su plan ya viene resaltado si lo personalizaste. Muestra mensual y luego «Anual: pagas 10, usas 12». Remata con el medidor: sale con lo que pusiste en la calculadora de «Tu web» («con N noches más al mes» o «con N reservas directas al mes, el plan se paga solo»). Si es de Caldas, aparece la oferta de 6 meses. Si vende en Booking o Airbnb, toca «Sí, conectarlas»: suma el channel manager ($50.000 al mes por propiedad, sin descuento semestral ni anual).">
-    <div class="rotulo e e1">Planes y precios</div>
-    <h2 class="e e2">Pagas según tu tamaño, <span class="acento">no según lo que vendes</span></h2>
-    <div class="planes e e3" id="planes"></div>
-    <div class="controles">
-      <div class="e e4">
-        <div class="ctrl"><div class="t">¿Cuántas habitaciones, cabañas o carpas? <span id="pUniTxt">8</span></div><input type="range" id="pUni" min="1" max="45" value="8"></div>
-        <div class="ctrl"><div class="t">¿Quién responde tu WhatsApp?</div><div class="seg" id="pModo"><button data-m="panel" class="on">Panel<small>Respondo yo</small></button><button data-m="conversa">Conversa<small>Responde Flow</small></button></div></div>
-        <div class="ctrl"><div class="t">¿Vendes también en Booking, Airbnb o Expedia?</div><div class="seg" id="pCm"><button data-c="no" class="on">Solo directo<small>sin channel manager</small></button><button data-c="si">Sí, conectarlas<small>channel manager +$50.000/mes</small></button></div></div>
-        <div class="ctrl"><div class="t">¿Cómo quieres pagar?</div><div class="seg" id="pPago"><button data-p="mes" class="on">Mensual<small>sin permanencia</small></button><button data-p="sem">Semestral<small>10 % menos</small></button><button data-p="anual">Anual<small>pagas 10, usas 12</small></button></div></div>
-        <div class="ctrl" style="display:flex;gap:18px;align-items:center;flex-wrap:wrap">
-          <div style="flex:1;min-width:200px"><div class="t">Propiedades <span id="pPropTxt">1</span></div><input type="range" id="pProp" min="1" max="5" value="1"></div>
-          <label class="check"><input type="checkbox" id="pCaldas"> Estoy en Caldas</label>
-        </div>
-        <div class="incluye"><span>Página con motor de reservas</span><span>Calendario sin cruces</span><span>Recepción y cobros</span><span>Check-in en línea</span><span>TRA, SIRE y RNT</span><span>Cupones y tarjetas de regalo</span><span>Limpieza y mantenimiento</span><span>Roles para tu equipo</span><span>Soporte lun-vie 8 a 18</span></div>
-      </div>
-      <div class="total e e5" id="pTotal"></div>
-    </div>
-  </section>
-
   <!-- 10 · EMPEZAR -->
-  <section class="dia" data-cap="Cómo empiezas" data-tit="Cómo empiezas" data-nota="<b>45 s.</b> Los 4 pasos, rápido. Luego la tarjeta de «lo que todavía no hace»: decirlo de frente genera confianza. Cierra con: «¿te parece si la creamos ahora y cargamos tus habitaciones juntos?»">
+  <section class="dia-oculta" data-cap="Cómo empiezas" data-tit="Cómo empiezas" data-nota="<b>45 s.</b> Los 4 pasos, rápido. Luego la tarjeta de «lo que todavía no hace»: decirlo de frente genera confianza. Cierra con: «¿te parece si la creamos ahora y cargamos tus habitaciones juntos?»">
     <div class="rotulo e e1">Cómo empiezas</div>
     <h2 class="e e2">De cero a recibir reservas, <span class="acento">en una tarde</span></h2>
     <div class="pasos">
@@ -910,35 +1016,7 @@
         <li><b>Pago con tarjeta en la página:</b> hoy pagan por transferencia, Nequi o en el alojamiento. Tu datáfono sigue igual.</li></ul></div>
     </div>
   </section>
-
-  <!-- 11 · CIERRE -->
-  <section class="dia oscuro cierre" data-cap="Empieza hoy" data-tit="Cierre" data-nota="<b>Cierre.</b> No preguntes «¿qué te pareció?». Pregunta: <b>«¿la creamos ahora?»</b>. Que escanee el QR con su celular o toque el botón. En esta misma llamada: cargan las habitaciones, publican la página y, antes de colgar, pone el enlace en su Instagram y en su perfil de Google. Sin ese paso no le llega nadie.">
-    <div class="rejilla">
-      <div>
-        <div class="rotulo e e1">Empieza hoy</div>
-        <h1 class="e e2">¿Creamos la cuenta de <span class="acento" data-v="aloj">tu alojamiento</span> ahora mismo?</h1>
-        <p class="lead e e3">Toma un minuto y no pide tarjeta. En esta misma llamada cargamos tus habitaciones y tarifas, publicamos tu página y pones el enlace en tu Instagram y en tu perfil de Google. Así empiezan a llegar las reservas.</p>
-        <div class="botones e e4">
-          <a class="boton" id="ctaCrear" href="https://hoteles.desarrollandoando.com/crear-cuenta" target="_blank" rel="noopener">Crear mi cuenta gratis →</a>
-          <a class="boton sec" id="ctaAgendar" href="https://hoteles.desarrollandoando.com/agendar" target="_blank" rel="noopener">Agendar otra videollamada</a>
-        </div>
-        <div class="faq e e5">
-          <details><summary>¿Sirve para mi glamping, finca u hostal?</summary><p>Sí. Cada carpa, cabaña o habitación tiene su espacio en el calendario y en tu página.</p></details>
-          <details><summary>¿Hay que instalar algo?</summary><p>No. Funciona en el navegador del celular o del computador.</p></details>
-          <details><summary>¿Me piden la clave del SIRE?</summary><p>Nunca. Los datos se toman en el check-in y el reporte te muestra lo pendiente.</p></details>
-          <details><summary>¿Qué pasa cuando termina la prueba?</summary><p>Si no eliges plan, el día 16 puedes ver tu información pero no cambiarla, y la página deja de recibir reservas. Guardamos tus datos 30 días.</p></details>
-          <details><summary>¿Hay permanencia?</summary><p>No en los planes mensuales. Pasas de Panel a Conversa cuando quieras.</p></details>
-          <details><summary>¿Y si tengo dudas después?</summary><p>Soporte de lunes a viernes de 8:00 a 18:00, manual paso a paso y hola@desarrollandoando.com.</p></details>
-        </div>
-      </div>
-      <div class="qr e e3">
-        <div class="cod" id="qr" role="img" aria-label="Código QR para crear la cuenta"></div>
-        <b>Escanéalo con tu celular</b>
-        <small>y crea tu cuenta en un minuto</small>
-      </div>
-    </div>
-  </section>
-
+  </div>
 </main>
 
 <nav class="pie" id="pie">
@@ -959,6 +1037,7 @@
   </div>
 </div>
 
+<div class="foco" id="foco" role="dialog" aria-label="Imagen en grande"><img alt=""><button aria-label="Cerrar">✕</button></div>
 <div class="velo" id="velo">
   <div class="ajustes" role="dialog" aria-label="Personalizar">
     <h3>Personaliza para tu cliente</h3>
@@ -1073,6 +1152,7 @@
   $("#sig").onclick = () => ir(actual + 1);
   document.addEventListener("keydown", (e) => {
     if (e.target.matches("input:not([type=range]),textarea,select")) return;
+    if ($("#foco").classList.contains("on")) { if (e.key === "Escape") cerrarFoto(); return; }
     if ($("#velo").classList.contains("on")) { if (e.key === "Escape") cerrarAjustes(); return; }
     const k = e.key.toLowerCase();
     if (["arrowright", "pagedown", " "].includes(k)) { e.preventDefault(); ir(actual + 1); }
@@ -1270,18 +1350,18 @@
   const tipoAloj = () => { const a = normal(datos.aloj); return ["glamping", "hostal", "finca", "hotel", "cabana"].find((t) => a.includes(t)) || "alojamiento"; };
   const slug = () => normal(datos.aloj || "tu alojamiento").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "tu-alojamiento";
   const PASOS_SEO = [
-    { k: "gWeb", ic: "🧭", f: "#EAF0FD", t: "Tu web, lista para Google", s: "Lo hacemos nosotros",
-      x: "Cada página sale con su <b>título y descripción</b>, y con los datos que Google entiende: tipo de alojamiento, dirección, habitaciones y precios. Además, un <b>mapa del sitio</b> para que Google la recorra completa." },
-    { k: "gWeb", ic: "💯", f: "#E7F6EC", t: "Un puntaje para cada página", s: "Y qué corregir para subirlo",
-      x: "Cada página tiene un <b>puntaje de 0 a 100</b> y la primera cosa que conviene corregir, con la vista previa de cómo se ve en Google.", medalla: true },
-    { k: "gMapa", ic: "📍", f: "#FCE8EF", t: "Tu ficha de Google Maps", s: "Te guiamos paso a paso",
-      x: "Te guiamos para completar tu ficha de Google Maps y <b>revisamos que el nombre, la dirección y el teléfono coincidan</b> con tu web. Así Google confía en los dos y te muestra en el mapa." },
-    { k: "gWeb", ic: "📈", f: "#FDF0E1", t: "Ves quién te encuentra", s: "Google Search Console, con un clic",
-      x: "Conectas tu cuenta de Google con un clic: damos de alta tu web, enviamos el mapa del sitio y cada mañana ves <b>cuántas personas te encontraron y con qué búsquedas</b>." },
-    { k: "gEn", ic: "✈️", f: "#F2ECFB", t: "En inglés y portugués", s: "Cada idioma con su dirección",
-      x: "Tu web sale también en <b>inglés y portugués</b>, cada una con su dirección. El turista que busca en su idioma también te encuentra." },
-    { k: "gBlog", ic: "✍️", f: "#E6F4F1", t: "Un blog de tu zona", s: "Para el viajero que todavía no decide",
-      x: "Escribes sobre <b>qué hacer en tu zona</b> desde tu panel, en tu mismo sitio. Atrae al viajero que todavía está buscando plan y lo lleva a tu web." },
+    { k: "gMapa", ic: "📍", f: "#FCE8EF", t: "Tu ficha de Maps, bien hecha", s: "Te asesoramos con las mejores prácticas",
+      x: "Revisamos contigo tu ficha de Google Maps: <b>nombre, categoría, descripción, fotos, horarios y servicios</b>, como Google la quiere ver. Si no es tuya todavía, te guiamos para reclamarla." },
+    { k: "gMapa", ic: "🔗", f: "#EAF0FD", t: "Todo lleva a tu web", s: "No a Facebook ni a Booking",
+      x: "El botón <b>«Sitio web»</b> y el enlace de reservas de tu ficha llevan a <b>tu propia web</b>, donde reservan sin comisión. Lo mismo en tu Instagram y en WhatsApp." },
+    { k: "gMapa", ic: "✅", f: "#E7F6EC", t: "Los mismos datos en todas partes", s: "Nombre, dirección y teléfono",
+      x: "Revisamos que <b>el nombre, la dirección y el teléfono coincidan</b> en tu ficha, tu web y tus redes. Así Google confía en tu negocio y te muestra mejor en el mapa." },
+    { k: "gMapa", ic: "⭐", f: "#FDF0E1", t: "Reseñas que venden", s: "Cómo pedirlas y responderlas",
+      x: "Te mostramos cómo <b>pedir reseñas</b> a tus huéspedes al salir y cómo responderlas. Son lo primero que mira quien está decidiendo." },
+    { k: "gWeb", ic: "🧭", f: "#EAF0FD", t: "Tu web, lista para Google", s: "Lo hacemos nosotros", medalla: true,
+      x: "Cada página sale con su <b>título, descripción y un puntaje de 0 a 100</b>, más el mapa del sitio y la versión en inglés. En el panel ves qué corregir para subir." },
+    { k: "gWeb", ic: "📈", f: "#F2ECFB", t: "Ves quién te encuentra", s: "Google Search Console, con un clic",
+      x: "Conectas tu cuenta de Google con un clic y ves <b>cuántas personas te encontraron y con qué búsquedas</b>." },
   ];
   function armarSeo() {
     const c = datos.ciudad || "tu zona", t = tipoAloj(), T = t === "cabana" ? "Cabañas" : t[0].toUpperCase() + t.slice(1), a = datos.aloj || "Tu alojamiento";
@@ -1439,7 +1519,7 @@
     requestAnimationFrame(paso);
   }
   // Dos calculadoras en la misma tarjeta: «Tengo noches vacías» (pocas reservas) y «Vendo por plataformas» (comisiones).
-  let kModo = "vacias";
+  let kModo = "otas";
   // Lo que cuesta al mes el plan Panel de su tamaño, sin descuentos (lo más simple de explicar).
   const planDelTamano = () => PLANES.find((p) => datos.uni >= p.min && datos.uni <= p.max) || PLANES[PLANES.length - 1];
   function comision() {
@@ -1592,6 +1672,34 @@
     h += `<p class="mini" style="color:#9fb6c4;margin-top:12px">Precios mensuales en pesos colombianos. Sin permanencia en los planes mensuales.</p>`;
     caja.innerHTML = h;
   }
+
+  // ---------- Webs reales de clientes (con su permiso) ----------
+  const REALES = [
+    { n: "Zielo Eco Glamping", c: "Glamping · Belalcázar, Caldas", u: "zieloglamping.desarrollandoando.com", f: "web-zielo.jpg" },
+    { n: "Quinta Villa Sarita", c: "Finca · Melgar, Tolima", u: "quinta-vacacional-villa-sarita-melgar.desarrollandoando.com", f: "web-sarita.jpg" },
+    { n: "Hostal Agroturístico Guadalupe", c: "Hostal · Saboyá, Boyacá", u: "hostal-agroturistico-guadalupe.desarrollandoando.com", f: "web-guadalupe.jpg" },
+    { n: "Glamping León Dormido", c: "Glamping · Manizales, Caldas", u: "leon-dormido.desarrollandoando.com", f: "web-leon.jpg" },
+  ];
+  function verReal(i) {
+    const r = REALES[i];
+    $$("#rLista button").forEach((b, k) => b.classList.toggle("on", k === i));
+    const img = $("#rImg"); img.classList.add("cambia");
+    setTimeout(() => { img.src = "assets/reales/" + r.f; img.alt = "Web real de " + r.n; img.classList.remove("cambia"); }, 180);
+    $("#rUrl").textContent = r.u; $("#rAbrir").href = "https://" + r.u + "/";
+  }
+  $("#rLista").innerHTML = REALES.map((r, i) => `<button data-i="${i}"><b>${r.n}</b><small>${r.c}</small></button>`).join("");
+  $$("#rLista button").forEach((b) => (b.onclick = () => verReal(+b.dataset.i)));
+  verReal(0);
+  REALES.forEach((r) => { const im = new Image(); im.src = "assets/reales/" + r.f; });
+
+  // ---------- Fotos en grande ----------
+  function abrirFoto(src) { $("#foco img").src = src; $("#foco").classList.add("on"); }
+  function cerrarFoto() { $("#foco").classList.remove("on"); }
+  document.addEventListener("click", (e) => {
+    const t = e.target.closest("[data-foto]");
+    if (t) { abrirFoto(t.dataset.foto || t.getAttribute("src")); return; }
+    if (e.target.closest("#foco")) cerrarFoto();
+  });
 
   // ---------- 9 · QR ----------
   function pintarQR() {
