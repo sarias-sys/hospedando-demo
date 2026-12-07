@@ -823,7 +823,7 @@
   </section>
 
   <!-- 7 · CALENDARIO -->
-  <section class="dia" data-cap="Reservas" data-tit="Calendario" data-nota="<b>1 min 30 s.</b> Señala los colores por origen. Toca «Llega una reserva de tu página» y luego «Intentar una reserva cruzada»: ese <b>«no se puede»</b> es lo que más tranquiliza. Remata: «nunca más dos huéspedes para la misma cama».">
+  <section class="dia" data-cap="Reservas" data-tit="Calendario" data-nota="<b>1 min 30 s.</b> Señala los colores por origen. Toca «Llega una reserva de tu página» y luego «Intentar una reserva cruzada»: ese <b>«no se puede»</b> es lo que más tranquiliza. Remata: «nunca más dos huéspedes para la misma cama». Si vende en Booking o Airbnb, señala la tarjeta del <b>channel manager</b>: «es el puente entre este calendario y tus plataformas; cuesta $50.000 más al mes y se acaban las dobles reservas». Las OTAs siguen cobrando su comisión.">
     <div class="rotulo e e1">Reservas y calendario</div>
     <h2 class="e e2">Todo <span class="acento" data-v="aloj">tu alojamiento</span> en un solo calendario</h2>
     <div class="dos">
@@ -843,6 +843,7 @@
         <button class="acc" id="cChoque"><span class="ic" style="background:#FBE9E5">⚠️</span><span><b>Intentar una reserva cruzada</b><small>Misma habitación, mismas noches</small></span></button>
         <button class="acc" id="cMover"><span class="ic" style="background:#EAF0FD">↔️</span><span><b>Cambiar de habitación</b><small>En el sistema se arrastra; aquí, con un toque</small></span></button>
         <div class="aviso" id="cAviso"></div>
+        <div class="acc" style="cursor:default;align-items:flex-start"><span class="ic" style="background:#FFF4E5">🔄</span><span><b>¿Vendes en Booking o Airbnb? Channel manager</b><small>Opcional, +$50.000 al mes. Conecta tus plataformas a este calendario: sus reservas entran solas y, cuando alguien reserva en una, la noche se cierra al instante en todas (y en tu web). Precios y cupos se cambian aquí una sola vez.</small></span></div>
       </div>
     </div>
   </section>
@@ -856,7 +857,7 @@
   </section>
 
   <!-- 9 · PRECIOS -->
-  <section class="dia" data-cap="Precios" data-tit="Planes y precios" data-nota="<b>1 min 30 s.</b> Su plan ya viene resaltado si lo personalizaste. Muestra mensual y luego «Anual: pagas 10, usas 12». Remata con el medidor: sale con lo que pusiste en la calculadora de «Tu web» («con N noches más al mes» o «con N reservas directas al mes, el plan se paga solo»). Si es de Caldas, aparece la oferta de 6 meses.">
+  <section class="dia" data-cap="Precios" data-tit="Planes y precios" data-nota="<b>1 min 30 s.</b> Su plan ya viene resaltado si lo personalizaste. Muestra mensual y luego «Anual: pagas 10, usas 12». Remata con el medidor: sale con lo que pusiste en la calculadora de «Tu web» («con N noches más al mes» o «con N reservas directas al mes, el plan se paga solo»). Si es de Caldas, aparece la oferta de 6 meses. Si vende en Booking o Airbnb, toca «Sí, conectarlas»: suma el channel manager ($50.000 al mes por propiedad, sin descuento semestral ni anual).">
     <div class="rotulo e e1">Planes y precios</div>
     <h2 class="e e2">Pagas según tu tamaño, <span class="acento">no según lo que vendes</span></h2>
     <div class="planes e e3" id="planes"></div>
@@ -864,6 +865,7 @@
       <div class="e e4">
         <div class="ctrl"><div class="t">¿Cuántas habitaciones, cabañas o carpas? <span id="pUniTxt">8</span></div><input type="range" id="pUni" min="1" max="45" value="8"></div>
         <div class="ctrl"><div class="t">¿Quién responde tu WhatsApp?</div><div class="seg" id="pModo"><button data-m="panel" class="on">Panel<small>Respondo yo</small></button><button data-m="conversa">Conversa<small>Responde Flow</small></button></div></div>
+        <div class="ctrl"><div class="t">¿Vendes también en Booking, Airbnb o Expedia?</div><div class="seg" id="pCm"><button data-c="no" class="on">Solo directo<small>sin channel manager</small></button><button data-c="si">Sí, conectarlas<small>channel manager +$50.000/mes</small></button></div></div>
         <div class="ctrl"><div class="t">¿Cómo quieres pagar?</div><div class="seg" id="pPago"><button data-p="mes" class="on">Mensual<small>sin permanencia</small></button><button data-p="sem">Semestral<small>10 % menos</small></button><button data-p="anual">Anual<small>pagas 10, usas 12</small></button></div></div>
         <div class="ctrl" style="display:flex;gap:18px;align-items:center;flex-wrap:wrap">
           <div style="flex:1;min-width:200px"><div class="t">Propiedades <span id="pPropTxt">1</span></div><input type="range" id="pProp" min="1" max="5" value="1"></div>
@@ -1220,7 +1222,7 @@
     { k: "google", ic: "🔎", f: "#EAF0FD", t: "Desde Google", s: "Tu web con tu nombre y tu dirección", o: "pagina", origen: "Google → tu web", sello: "0 % comisión",
       x: () => `Tu web propia va en tu perfil de Google Maps. Quien busca dónde quedarse en ${esc(datos.ciudad || "tu zona")} y te encuentra, <b>entra a tu web y reserva</b>. Pocos alojamientos tienen esa carta de presentación.` },
     { k: "ota", ic: "🌍", f: "#EEF2FF", t: "Desde Booking y Airbnb", s: "Más vitrinas, sin reservas dobles", o: "booking", origen: "Booking", sello: "Sin cruces",
-      x: () => "Con el channel manager publicas en Booking y Airbnb sin miedo: todo cae al mismo calendario y nunca se cruza. <b>Más vitrinas, más gente que te ve</b>, y abres todas tus fechas." },
+      x: () => "Con el <b>channel manager</b> (opcional, $50.000 más al mes) conectas Booking, Airbnb y Expedia a tu calendario: sus reservas entran solas y, cuando alguien reserva en una, la noche se cierra en todas. <b>Más vitrinas, más gente que te ve</b>, y abres todas tus fechas sin miedo a cruces." },
     { k: "noche", ic: "🌙", f: "#FDF0E1", t: "A las 11 de la noche", s: "Flow contesta y cotiza al instante", o: "wa", origen: "WhatsApp · Flow", sello: "Lista para confirmar",
       x: () => "El que escribe tarde y nadie le contesta, reserva en otro lado. Con el plan Conversa, <b>Flow responde al instante</b> con tu disponibilidad y tus tarifas, y te deja la reserva lista." },
     { k: "vuelve", ic: "🎁", f: "#E7F6EC", t: "Huéspedes que vuelven", s: "Cupones y tarjetas de regalo", o: "pagina", origen: "Cupón → tu página", sello: "Huésped que vuelve",
@@ -1519,7 +1521,9 @@
     { n: "Grupo", min: 21, max: 40, panel: 599000, conversa: 699000 },
   ];
   const CONVERSACIONES = 200000; // en Conversa siempre se cobran mes a mes
-  let modo = "panel", pago = "mes";
+  const PRECIO_CM = 50000; // channel manager: adicional fijo por propiedad, mes a mes, sin descuento
+  let modo = "panel", pago = "mes", cm = false;
+  $$("#pCm button").forEach((b) => (b.onclick = () => { cm = b.dataset.c === "si"; $$("#pCm button").forEach((x) => x.classList.toggle("on", x === b)); precio(); }));
   $$("#pModo button").forEach((b) => (b.onclick = () => { modo = b.dataset.m; $$("#pModo button").forEach((x) => x.classList.toggle("on", x === b)); precio(); }));
   $$("#pPago button").forEach((b) => (b.onclick = () => { pago = b.dataset.p; $$("#pPago button").forEach((x) => x.classList.toggle("on", x === b)); precio(); }));
   ["pUni", "pProp"].forEach((id) => $("#" + id).addEventListener("input", precio));
@@ -1531,7 +1535,7 @@
     $("#pUniTxt").textContent = u > 40 ? "más de 40" : u;
     $("#pPropTxt").textContent = props;
     const plan = PLANES.find((p) => u >= p.min && u <= p.max);
-    $("#planes").innerHTML = PLANES.map((p) => `<div class="plan ${p === plan ? "on" : ""}" data-u="${p.min}"><div class="nm">${p.n}</div><div class="rg">${p.min}–${p.max} unidades</div><div class="pr">${peso(modo === "panel" ? p.panel : p.conversa)}<small> /mes</small></div></div>`).join("");
+    $("#planes").innerHTML = PLANES.map((p) => `<div class="plan ${p === plan ? "on" : ""}" data-u="${p.min}"><div class="nm">${p.n}</div><div class="rg">${p.min}–${p.max} unidades</div><div class="pr">${peso((modo === "panel" ? p.panel : p.conversa) + (cm ? PRECIO_CM : 0))}<small> /mes</small></div>${cm ? `<div class="rg">incluye channel manager</div>` : ""}</div>`).join("");
     $$("#planes .plan").forEach((c) => (c.onclick = () => { $("#pUni").value = c.dataset.u === "1" ? 3 : c.dataset.u === "6" ? 8 : c.dataset.u === "11" ? 15 : 30; precio(); }));
     const caja = $("#pTotal");
     if (!plan) {
@@ -1547,14 +1551,15 @@
     const desc = lista - fija;
     const factor = pago === "sem" ? 0.9 : pago === "anual" ? 10 / 12 : 1;
     const multi = 1 + (props - 1) * 0.85; // desde la 2.ª propiedad, 15 % menos en cada una
-    const mensual = (desc * factor + fija) * multi;
-    const ahorro = lista * multi - mensual;
-    let h = `<div class="k">Plan ${plan.n} · ${modo === "panel" ? "Panel" : "Conversa"}${props > 1 ? " · " + props + " propiedades" : ""}</div>`;
+    const mensual = (desc * factor + fija) * multi + (cm ? PRECIO_CM * props : 0);
+    const ahorro = lista * multi + (cm ? PRECIO_CM * props : 0) - mensual;
+    let h = `<div class="k">Plan ${plan.n} · ${modo === "panel" ? "Panel" : "Conversa"}${cm ? " + channel manager" : ""}${props > 1 ? " · " + props + " propiedades" : ""}</div>`;
     h += `<div class="monto">${peso(mensual)}<small> al mes</small></div>`;
     h += `<p class="l">≈ <b style="color:#fff">${peso(mensual / 30)} al día</b> · cero comisión por reserva.</p>`;
     if (pago === "sem") h += `<p class="l">En 6 meses pagas ${peso(mensual * 6)} en total · ahorras ${peso(ahorro * 6)}.</p>`;
     if (pago === "anual") h += `<p class="l">En el año pagas ${peso((desc * 10 + fija * 12) * multi)} en total (pagas 10 meses, usas 12) · ahorras ${peso(ahorro * 12)}.</p>`;
     if (modo === "conversa") h += `<p class="l">Incluye 500 conversaciones al mes con Flow y su configuración gratis. Conversación adicional: $400.${pago !== "mes" ? " Las conversaciones ($200.000) se pagan siempre mes a mes." : ""}</p>`;
+    if (cm) h += `<p class="l">Channel manager: ${peso(PRECIO_CM)} al mes${props > 1 ? " por propiedad" : ""}, siempre mes a mes. Conecta Booking, Airbnb y Expedia a tu calendario: las reservas entran solas y no hay dobles reservas. Las plataformas siguen cobrando su comisión.</p>`;
     if (props > 1) h += `<p class="l">Desde la 2.ª propiedad, 15 % menos en cada una (calculado con propiedades del mismo tamaño).</p>`;
     if (caldas && modo === "panel") h += `<div class="regalo">🎁 En Caldas: los primeros 6 meses del plan Panel son gratis. Son 30 cupos y los verificamos contigo.</div>`;
     else if (caldas) h += `<div class="regalo">🎁 En Caldas tienes 6 meses gratis del plan Panel (Conversa no entra en la oferta).</div>`;
