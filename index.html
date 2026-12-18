@@ -642,16 +642,22 @@
   .cifra strong{color:#fff}
   .fuente{font-size:11.5px;color:#8fa9b9;margin-top:2px}
   .calc .roi{margin-top:0;color:var(--tinta)}
-  .galeria{display:grid;grid-template-columns:1.45fr .55fr;gap:28px;margin-top:min(22px,2.4vh);align-items:start}
-  .marco-real.grande img{cursor:zoom-in;transition:opacity .18s;height:min(calc(100vh - 300px),560px);object-fit:cover;object-position:top}
+  .galeria{display:grid;grid-template-columns:1.3fr .7fr;gap:28px;margin-top:min(22px,2.4vh);align-items:start}
+  .marco-real.grande img{cursor:zoom-in;transition:opacity .18s;height:auto;aspect-ratio:16/10;max-height:max(260px,calc(100vh - 290px));object-fit:cover;object-position:top}
   .marco-real.grande img.cambia{opacity:.15}
-  .lista-real{display:flex;flex-direction:column;gap:8px}
-  .lista-real button{text-align:left;background:#fff;border:1.5px solid var(--borde);border-radius:14px;padding:10px 14px;cursor:pointer;font:inherit;color:var(--noche);transition:all .25s var(--ease)}
+  .lista-real{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+  .lista-real .pionero,.lista-real .ultimos{grid-column:1/-1}
+  .lista-real .ultimos{font-size:12.5px;font-weight:700;color:var(--gris);margin-top:4px}
+  .lista-real .pionero{background:#FFF6EE}
+  .lista-real .pionero b{font-size:17px}
+  .lista-real em{display:block;font-style:normal;font-size:12px;font-weight:800;color:#A8442E;margin-bottom:2px}
+  .lista-real button{text-align:left;background:#fff;border:1.5px solid var(--borde);border-radius:14px;padding:7px 11px;cursor:pointer;font:inherit;color:var(--noche);transition:all .25s var(--ease)}
   .lista-real button b{display:block;font-size:14.5px}
   .lista-real button small{color:var(--tenue);font-size:12.5px}
-  .lista-real button.on{border-color:var(--terra);box-shadow:0 14px 30px -16px rgba(200,85,61,.6);transform:translateX(-4px)}
-  .lado-real .boton{margin-top:12px;justify-content:center;width:100%}
-  .incluye-real{list-style:none;margin:14px 0 8px;padding:0;display:grid;gap:6px}
+  .lista-real button.on{border-color:var(--terra);box-shadow:0 14px 30px -16px rgba(200,85,61,.6)}
+  .trae{margin:10px 0 0;font-size:13.5px;font-weight:700;color:var(--noche)}
+  .lado-real .boton{margin-top:9px;padding-top:10px;padding-bottom:10px;justify-content:center;width:100%}
+  .incluye-real{list-style:none;margin:5px 0 0;padding:0;display:grid;gap:3px}
   .incluye-real li{font-size:13.5px;color:var(--gris);padding-left:22px;position:relative}
   .incluye-real li::before{content:"✓";position:absolute;left:0;color:var(--verde);font-weight:800}
   .captura{display:flex;gap:12px;align-items:center;width:100%;margin-top:10px;text-align:left;background:#fff;border:1px solid var(--borde);border-radius:16px;padding:8px;cursor:zoom-in;font:inherit;color:var(--gris);box-shadow:var(--sombra-s);transition:transform .25s var(--ease)}
@@ -743,24 +749,24 @@
   </section>
 
   <!-- 3 · WEBS REALES -->
-  <section class="dia" data-cap="Tu web propia" data-tit="Webs reales" data-nota="<b>1 min 30 s.</b> Son webs reales de clientes. Toca la que más se parezca a su alojamiento (finca, glamping, hostal) y ábrela con <b>«Abrir la web»</b> si hay tiempo: que vea el buscador de fechas y el botón de WhatsApp. Remata: «la tuya queda igual, con tus fotos, tu nombre y tus precios, y se configura en una tarde».">
+  <section class="dia" data-cap="Tu web propia" data-tit="Webs reales" data-nota="<b>1 min 30 s.</b> Empieza por León Dormido: <b>«es nuestro pionero, el primero que trabajó con nosotros»</b>. Luego di «estos son los últimos que se han vinculado», no que son todos. Toca el que más se parezca a su alojamiento (finca, glamping, hostal, playa) y ábrela con <b>«Abrir la web»</b> si hay tiempo: que vea el buscador de fechas y el botón de WhatsApp. Remata: «la tuya queda igual, con tus fotos, tu nombre y tus precios, y se configura en una tarde».">
     <div class="rotulo e e1">Tu web propia con motor de reservas</div>
-    <h2 class="e e2">Así se ven las webs de <span class="acento">nuestros clientes</span></h2>
+    <h2 class="e e2">Nuestro pionero y <span class="acento">los últimos que se han vinculado</span></h2>
     <div class="galeria">
       <div class="ventana marco-real grande e e3">
-        <div class="chrome"><i style="background:#E8695C"></i><i style="background:#F1BF4E"></i><i style="background:#5CC26F"></i><span id="rUrl">zieloglamping.desarrollandoando.com</span></div>
-        <img id="rImg" src="assets/reales/web-zielo.jpg" alt="Web real de Zielo Eco Glamping" data-foto>
+        <div class="chrome"><i style="background:#E8695C"></i><i style="background:#F1BF4E"></i><i style="background:#5CC26F"></i><span id="rUrl">glampingleondormido.com</span></div>
+        <img id="rImg" src="assets/reales/web-leon.jpg" alt="Web real de Glamping León Dormido" data-foto>
       </div>
       <div class="lado-real e e4">
         <div class="lista-real" id="rLista"></div>
-        <a class="boton" id="rAbrir" href="https://zieloglamping.desarrollandoando.com/" target="_blank" rel="noopener">Abrir la web ↗</a>
+        <a class="boton" id="rAbrir" href="https://glampingleondormido.com/" target="_blank" rel="noopener">Abrir la web ↗</a>
+        <p class="trae">La de <span data-v="aloj">tu alojamiento</span>, con tus fotos y tus precios, trae:</p>
         <ul class="incluye-real">
           <li>Buscador de fechas y reserva en línea</li>
           <li>Pago por transferencia, Nequi o en el alojamiento</li>
           <li>Botón de WhatsApp y versión en inglés</li>
           <li>Lista para Google desde el primer día</li>
         </ul>
-        <p class="mini">La de <span data-v="aloj">tu alojamiento</span> queda igual: con tus fotos, tu nombre y tus precios.</p>
       </div>
     </div>
   </section>
@@ -959,7 +965,7 @@
         <div class="estilos" id="estilosWeb"><button data-e="clasico" class="on">Clásico</button><button data-e="moderno">Moderno</button><button data-e="natural">Natural</button></div>
         <div class="seg compacto" id="wVista"><button data-v="pc" class="on">💻 Computador</button><button data-v="cel">📱 Celular</button></div>
         <div class="acc-fila"><button class="acc" id="wRecorrer"><b>▶ Recorrer</b></button><button class="acc" id="wBuscar"><b>📅 Buscar fechas</b></button></div>
-        <div class="acc-fila" style="margin-top:8px"><button class="acc" id="wGrande"><b>⛶ Ver su web en grande</b></button><details class="reales"><summary class="acc"><b>🌎 Webs reales</b></summary><div class="pop"><div class="t">Hechas con HospedAndo</div><div class="lst"><a href="https://zieloglamping.desarrollandoando.com/" target="_blank" rel="noopener"><b>Zielo Eco Glamping</b><small>Belalcázar</small></a><a href="https://quinta-vacacional-villa-sarita-melgar.desarrollandoando.com/" target="_blank" rel="noopener"><b>Quinta Villa Sarita</b><small>Melgar</small></a><a href="https://hostal-agroturistico-guadalupe.desarrollandoando.com/" target="_blank" rel="noopener"><b>Hostal Agroturístico Guadalupe</b><small>Saboyá</small></a><a href="https://leon-dormido.desarrollandoando.com/" target="_blank" rel="noopener"><b>Glamping León Dormido</b><small>Manizales</small></a></div></div></details></div>
+        <div class="acc-fila" style="margin-top:8px"><button class="acc" id="wGrande"><b>⛶ Ver su web en grande</b></button><details class="reales"><summary class="acc"><b>🌎 Webs reales</b></summary><div class="pop"><div class="t">Hechas con HospedAndo</div><div class="lst"><a href="https://zieloglamping.desarrollandoando.com/" target="_blank" rel="noopener"><b>Zielo Eco Glamping</b><small>Belalcázar</small></a><a href="https://quinta-vacacional-villa-sarita-melgar.desarrollandoando.com/" target="_blank" rel="noopener"><b>Quinta Villa Sarita</b><small>Melgar</small></a><a href="https://hostal-agroturistico-guadalupe.desarrollandoando.com/" target="_blank" rel="noopener"><b>Hostal Agroturístico Guadalupe</b><small>Saboyá</small></a><a href="https://glampingleondormido.com/" target="_blank" rel="noopener"><b>Glamping León Dormido</b><small>Manizales</small></a></div></div></details></div>
         <p class="mini" style="margin-top:6px">Web de ejemplo con fotos de muestra: en la tuya van tus fotos, tus precios y tus textos. El cálculo usa tus números: no es una promesa de ventas.</p>
       </div>
     </div>
@@ -1674,11 +1680,16 @@
   }
 
   // ---------- Webs reales de clientes (con su permiso) ----------
+  // El primero es el pionero; los demás van del más reciente al más antiguo.
   const REALES = [
-    { n: "Zielo Eco Glamping", c: "Glamping · Belalcázar, Caldas", u: "zieloglamping.desarrollandoando.com", f: "web-zielo.jpg" },
-    { n: "Quinta Villa Sarita", c: "Finca · Melgar, Tolima", u: "quinta-vacacional-villa-sarita-melgar.desarrollandoando.com", f: "web-sarita.jpg" },
-    { n: "Hostal Agroturístico Guadalupe", c: "Hostal · Saboyá, Boyacá", u: "hostal-agroturistico-guadalupe.desarrollandoando.com", f: "web-guadalupe.jpg" },
-    { n: "Glamping León Dormido", c: "Glamping · Manizales, Caldas", u: "leon-dormido.desarrollandoando.com", f: "web-leon.jpg" },
+    { n: "Glamping León Dormido", c: "Glamping · Manizales, Caldas", u: "glampingleondormido.com", f: "web-leon.jpg" },
+    { n: "Glamping Manzara", c: "Manizales, Caldas", u: "glamping-manzara.desarrollandoando.com", f: "web-manzara.jpg" },
+    { n: "Playas el Paraíso", c: "San Bernardo del Viento", u: "playas-el-paraiso.desarrollandoando.com", f: "web-paraiso.jpg" },
+    { n: "Villa Cielo", c: "Ibagué, Tolima", u: "villa-cielo.desarrollandoando.com", f: "web-cielo.jpg" },
+    { n: "Palaaijat", c: "Manaure, La Guajira", u: "restaurante-hospedajepalaaijat.desarrollandoando.com", f: "web-palaaijat.jpg" },
+    { n: "Hostal Guadalupe", c: "Saboyá, Boyacá", u: "www.hostalagroturisticoguadalupe.com", f: "web-guadalupe.jpg" },
+    { n: "Quinta Villa Sarita", c: "Melgar, Tolima", u: "quinta-vacacional-villa-sarita-melgar.desarrollandoando.com", f: "web-sarita.jpg" },
+    { n: "Zielo Eco Glamping", c: "Belalcázar, Caldas", u: "zieloglamping.desarrollandoando.com", f: "web-zielo.jpg" },
   ];
   function verReal(i) {
     const r = REALES[i];
@@ -1687,7 +1698,8 @@
     setTimeout(() => { img.src = "assets/reales/" + r.f; img.alt = "Web real de " + r.n; img.classList.remove("cambia"); }, 180);
     $("#rUrl").textContent = r.u; $("#rAbrir").href = "https://" + r.u + "/";
   }
-  $("#rLista").innerHTML = REALES.map((r, i) => `<button data-i="${i}"><b>${r.n}</b><small>${r.c}</small></button>`).join("");
+  const botonReal = (r, i) => `<button data-i="${i}"${i ? "" : ' class="pionero"'}>${i ? "" : "<em>★ Nuestro pionero</em>"}<b>${r.n}</b><small>${r.c}</small></button>`;
+  $("#rLista").innerHTML = botonReal(REALES[0], 0) + `<div class="ultimos">Últimos vinculados</div>` + REALES.slice(1).map((r, i) => botonReal(r, i + 1)).join("");
   $$("#rLista button").forEach((b) => (b.onclick = () => verReal(+b.dataset.i)));
   verReal(0);
   REALES.forEach((r) => { const im = new Image(); im.src = "assets/reales/" + r.f; });
