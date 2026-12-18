@@ -761,7 +761,7 @@
   </section>
 
   <!-- 4 · GOOGLE -->
-  <section class="dia" data-cap="Google y Maps" data-tit="Google y Maps llevan a tu web" data-nota="<b>1 min 30 s.</b> Pregunta: «¿qué pasa hoy cuando alguien toca Sitio web en tu ficha de Google?» (muchos llevan a Facebook o a Booking). Toca los pasos en orden: cada uno se ilumina en el resultado. Remata: <b>«te acompañamos a dejar tu ficha con las mejores prácticas y a que todo lleve a tu web»</b>. Sé honesto: Google tarda semanas y nadie garantiza el primer lugar. La captura de abajo es el panel real.">>
+  <section class="dia" data-cap="Google y Maps" data-tit="Google y Maps llevan a tu web" data-nota="<b>1 min 30 s.</b> Pregunta: «¿qué pasa hoy cuando alguien toca Sitio web en tu ficha de Google?» (muchos llevan a Facebook o a Booking). Toca los pasos en orden: cada uno se ilumina en el resultado. Remata: <b>«te acompañamos a dejar tu ficha con las mejores prácticas y a que todo lleve a tu web»</b>. Sé honesto: Google tarda semanas y nadie garantiza el primer lugar. La captura de abajo es el panel real.">
     <div class="rotulo e e1">Google y Google Maps · te acompañamos</div>
     <h2 class="e e2">Que Google y Maps <span class="acento">lleven a tu web</span>, no a las plataformas</h2>
     <div class="seo">
@@ -1062,7 +1062,7 @@
   }
 
   function pintarDatos() {
-    $$('[data-v="aloj"]').forEach((e) => (e.textContent = datos.aloj || (e.closest(".s-top,.app,.wa") ? "Tu alojamiento" : "tu alojamiento")));
+    $$('[data-v="aloj"]').forEach((e) => (e.textContent = datos.aloj || (e.closest(".s-top,.app,.wa,.r") ? "Tu alojamiento" : "tu alojamiento")));
     $$('[data-v="ciudad"]').forEach((e) => (e.textContent = datos.ciudad || "Colombia"));
     titular();
     $("#pUni").value = datos.uni;
