@@ -14,10 +14,8 @@ Publicada en https://sarias-sys.github.io/hospedando-demo/
 
 ## Diapositivas
 
-1. Apertura · 2. Antes y después (se arrastra) · 3. Calendario en vivo · 4. Página propia y
-calculadora de comisiones · 5. Así se ve tu web en el computador (navegador con su dirección, buscador y
-reserva) · 6. Recorrido del huésped · 7. Flow en WhatsApp · 8. Planes y precios · 9. Cómo empiezas
-y lo que todavía no hace · 10. Cierre con código QR para crear la cuenta.
+1. Apertura · 2. Comisiones e impuesto · 3. Webs reales · 4. ¿Cómo te llegan más huéspedes? · 5. Google y Maps ·
+6. Asistente de WhatsApp · 7. Calendario y panel · 8. Planes y precios · 9. Cierre con código QR.
 
 Precios y funciones tomados de la presentación oficial y del catálogo de planes (noviembre de 2026). Si cambian los
 precios, se actualiza `PLANES` en `index.html`. Los datos de las pantallas son de ejemplo.
