@@ -669,10 +669,110 @@
   .foco img{max-width:100%;max-height:92vh;border-radius:14px;box-shadow:0 40px 90px -20px rgba(0,0,0,.7)}
   .foco button{position:absolute;top:18px;right:22px;width:40px;height:40px;border-radius:20px;border:none;background:#fff;font-size:18px;cursor:pointer}
   @media (max-width:900px){.comis,.galeria{grid-template-columns:1fr}.cifra{grid-template-columns:110px 1fr}.vitrina.real .flota{display:none}}
+
+  /* ================= capa visual 3D (v3) ================= */
+  .capa-oscura{position:fixed;inset:0;z-index:0;opacity:0;transition:opacity .9s var(--ease);background:radial-gradient(1200px 700px at 80% -10%,#24607f 0%,transparent 60%),radial-gradient(900px 600px at -10% 110%,#3a2b35 0%,transparent 55%),var(--noche)}
+  .capa-oscura::before,.capa-oscura::after{content:"";position:absolute;width:46vmax;height:46vmax;border-radius:50%;filter:blur(70px);opacity:.38;animation:orbe 22s ease-in-out infinite alternate}
+  .capa-oscura::before{background:radial-gradient(circle,#2f7fa8,transparent 65%);top:-14vmax;right:-8vmax}
+  .capa-oscura::after{background:radial-gradient(circle,#C8553D,transparent 65%);bottom:-18vmax;left:-10vmax;opacity:.22;animation-duration:28s}
+  @keyframes orbe{to{transform:translate3d(-8vmax,6vmax,0) scale(1.15)}}
+  body.modo-oscuro .capa-oscura{opacity:1}
+  .capa-clara{position:fixed;inset:0;z-index:0;pointer-events:none;background:radial-gradient(700px 500px at 88% 8%,rgba(95,168,211,.16),transparent 70%),radial-gradient(800px 600px at 4% 96%,rgba(224,122,95,.12),transparent 70%)}
+  .fondo3d{position:fixed;inset:0;z-index:1;pointer-events:none;width:100%;height:100%}
+  .escena{z-index:2;perspective:1900px;perspective-origin:50% 45%}
+  .oscuro:not(.fotofondo){background:transparent}
+  .dia{transform:translate3d(7%,0,-360px) rotateY(-13deg);transform-origin:50% 50%;filter:blur(2px);transition:opacity .8s var(--ease),transform .9s var(--ease),filter .8s var(--ease),visibility 0s .9s}
+  .dia.antes{transform:translate3d(-7%,0,-360px) rotateY(13deg)}
+  .dia.activa{transform:none;filter:none;transition:opacity .8s var(--ease),transform .9s var(--ease),filter .8s var(--ease),visibility 0s}
+
+  /* entradas con profundidad */
+  .e{transform:perspective(900px) translate3d(0,26px,-40px) rotateX(16deg);transform-origin:50% 100%}
+  @keyframes entra{to{opacity:1;transform:none}}
+
+  /* titulares con brillo */
+  h1 .acento,h2 .acento{background:linear-gradient(100deg,var(--terra) 0%,var(--terra2) 28%,#F0A35A 50%,var(--terra2) 72%,var(--terra) 100%);background-size:260% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;-webkit-box-decoration-break:clone;box-decoration-break:clone;animation:brilla 7s linear infinite}
+  .oscuro h1 .acento,.oscuro h2 .acento{background-image:linear-gradient(100deg,var(--crema) 0%,#fff6e8 30%,#F3C77A 50%,#fff6e8 70%,var(--crema) 100%)}
+  @keyframes brilla{to{background-position:-260% 0}}
+  .oscuro h1,.oscuro h2{text-shadow:0 20px 60px rgba(0,0,0,.35)}
+
+  /* botones con destello */
+  .boton{position:relative;overflow:hidden;isolation:isolate}
+  .boton::after{content:"";position:absolute;inset:-2px;z-index:-1;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.38) 50%,transparent 70%);transform:translateX(-130%);animation:barrido 5s ease-in-out 1.5s infinite}
+  .boton.sec::after{display:none}
+  @keyframes barrido{0%,62%{transform:translateX(-130%)}100%{transform:translateX(130%)}}
+
+  /* inclinación 3D al pasar el mouse */
+  .tilt{transition:rotate .5s var(--ease),box-shadow .5s var(--ease);will-change:rotate}
+  .tilt.moviendo{transition:rotate .08s linear,box-shadow .3s}
+  .brillo{position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:5;opacity:0;transition:opacity .4s;background:radial-gradient(420px circle at var(--gx,50%) var(--gy,50%),rgba(255,255,255,.28),transparent 45%);mix-blend-mode:soft-light}
+  .tilt.moviendo .brillo{opacity:1}
+
+  /* apertura: la web flota en el espacio */
+  .vitrina.real .marco-real{box-shadow:0 60px 120px -30px rgba(0,0,0,.75),0 0 0 1px rgba(255,255,255,.08),0 0 80px -10px rgba(95,168,211,.35)}
+  .vitrina.real::before{content:"";position:absolute;left:8%;right:8%;bottom:-8%;height:60px;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.55),transparent);filter:blur(10px);z-index:-1}
+  .flota{backdrop-filter:blur(10px) saturate(1.3);background:rgba(255,255,255,.9);box-shadow:0 40px 80px -30px rgba(0,0,0,.6),0 0 0 1px rgba(255,255,255,.6) inset}
+
+  /* webs reales: marco en 3D con reflejo */
+  .galeria{perspective:1700px}
+  .marco-real.grande{transform:rotateY(6deg) rotateX(2deg);transform-origin:0 50%;box-shadow:0 50px 100px -40px rgba(15,44,63,.55),0 0 0 1px rgba(15,44,63,.06);-webkit-box-reflect:below 10px linear-gradient(transparent 88%,rgba(255,255,255,.16))}
+  .marco-real.grande.gira{animation:gira .75s var(--ease);opacity:1}
+  @keyframes gira{0%{transform:rotateY(6deg) rotateX(2deg)}45%{transform:rotateY(-24deg) rotateX(4deg) translateZ(-120px);opacity:.4}100%{transform:rotateY(6deg) rotateX(2deg)}}
+
+  /* precios: tarjetas con volumen */
+  .planes{perspective:1200px}
+  .plan.on{transform:translateY(-10px) translateZ(30px);box-shadow:0 34px 60px -26px rgba(200,85,61,.6),0 0 0 4px rgba(200,85,61,.08)}
+  .modos-claro{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:12px;font-size:13.5px;color:var(--gris)}
+  .modos-claro span b{color:var(--noche)}
+
+  /* cierre: QR que levita */
+  .cierre .rejilla{perspective:1400px}
+  .activa .qr{animation:levita 6s ease-in-out 1.2s infinite}
+  @keyframes levita{50%{translate:0 -10px}}
+  .qr{box-shadow:0 50px 100px -30px rgba(0,0,0,.7),0 0 90px -20px rgba(242,221,191,.45)}
+
+  /* ================= tus primeros 15 días ================= */
+  .ruta3d{position:relative;margin-top:min(34px,3.6vh);perspective:1300px}
+  .pista3d{display:grid;grid-template-columns:repeat(5,1fr);gap:16px;transform:rotateX(14deg);transform-origin:50% 100%;transform-style:preserve-3d;position:relative}
+  .pista3d::before{content:"";position:absolute;left:4%;right:4%;top:34px;height:4px;border-radius:4px;background:linear-gradient(90deg,var(--crema),var(--terra2),var(--terra));transform:translateZ(-1px);opacity:.75}
+  .hito{position:relative;padding:62px 16px 18px;border-radius:20px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);backdrop-filter:blur(8px);opacity:0;transform:translate3d(0,40px,-80px)}
+  .activa .hito{animation:hito .9s var(--ease) forwards}
+  .activa .hito:nth-child(1){animation-delay:.35s}.activa .hito:nth-child(2){animation-delay:.55s}.activa .hito:nth-child(3){animation-delay:.75s}.activa .hito:nth-child(4){animation-delay:.95s}.activa .hito:nth-child(5){animation-delay:1.15s}
+  @keyframes hito{to{opacity:1;transform:translate3d(0,0,0)}}
+  .hito .bola{position:absolute;top:16px;left:16px;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-size:18px;background:linear-gradient(135deg,var(--terra),var(--cobre));box-shadow:0 10px 24px -6px rgba(200,85,61,.7),0 0 0 6px rgba(200,85,61,.15)}
+  .hito small{display:block;font-size:11.5px;font-weight:800;letter-spacing:1.4px;text-transform:uppercase;color:var(--crema)}
+  .hito b{display:block;font-size:17px;line-height:1.25;margin-top:6px;color:#fff}
+  .hito p{font-size:13.5px;line-height:1.5;color:#c9dbe6;margin-top:6px}
+  .hito.tu{border-color:rgba(242,221,191,.55);background:rgba(242,221,191,.1)}
+  .garantias{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+  .garantias span{display:inline-flex;align-items:center;gap:8px;font-size:13.5px;font-weight:700;color:var(--crema);background:rgba(242,221,191,.1);border:1px solid rgba(242,221,191,.3);padding:8px 14px;border-radius:999px}
+
+  /* ================= lo que más nos preguntan ================= */
+  .faq3d{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-top:min(24px,2.6vh);perspective:1400px}
+  .carta{position:relative;height:min(188px,24vh);min-height:150px;border:none;background:none;padding:0;text-align:left;cursor:pointer;opacity:0;transform:translate3d(0,30px,-60px) rotateX(20deg)}
+  .activa .carta{animation:hito .8s var(--ease) forwards}
+  .activa .carta:nth-child(n){animation-delay:calc(var(--k,0) * 60ms + .3s)}
+  .carta .gira{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .8s var(--ease)}
+  .carta.vuelta .gira{transform:rotateY(180deg)}
+  .carta .cara{position:absolute;inset:0;border-radius:18px;padding:16px;backface-visibility:hidden;-webkit-backface-visibility:hidden;display:flex;flex-direction:column;overflow:hidden}
+  .carta .frente{background:#fff;border:1px solid var(--borde);box-shadow:var(--sombra-s);justify-content:space-between}
+  .carta .frente i{font-style:normal;font-size:26px;line-height:1}
+  .carta .frente b{font-size:15.5px;line-height:1.3;color:var(--noche);font-weight:800}
+  .carta .frente small{display:block;margin-bottom:4px;font-size:11px;font-weight:800;letter-spacing:1.2px;text-transform:uppercase;color:var(--cobre)}
+  .carta .reves{transform:rotateY(180deg);background:linear-gradient(150deg,var(--azul),var(--noche));color:#e6eff5;font-size:13px;line-height:1.5;justify-content:center;box-shadow:0 30px 60px -28px rgba(15,44,63,.8)}
+  .carta .reves b{color:var(--crema)}
+  .carta:hover .frente{border-color:var(--terra2)}
+  .faq-pie{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-top:16px}
+
+  @media (max-width:980px){.pista3d{grid-template-columns:1fr;transform:none}.pista3d::before{display:none}.faq3d{grid-template-columns:repeat(2,1fr)}.marco-real.grande{transform:none;-webkit-box-reflect:none}.dia,.dia.antes{transform:translate3d(0,30px,-120px)}}
+  @media (min-width:981px) and (max-height:820px){.hito{padding:54px 14px 12px}.hito p{font-size:12.5px}.carta{min-height:128px}}
+  @media (prefers-reduced-motion:reduce){.dia,.dia.antes,.e,.hito,.carta{transform:none!important;filter:none!important;opacity:1}.fondo3d{display:none}.tilt{rotate:none!important}.boton::after{display:none}}
 </style>
 </head>
 <body>
 
+<div class="capa-clara" aria-hidden="true"></div>
+<div class="capa-oscura" aria-hidden="true"></div>
+<canvas class="fondo3d" id="fondo3d" aria-hidden="true"></canvas>
 <div class="progreso" id="progreso"></div>
 <header class="barra" id="barra">
   <div class="marca"><span class="logo"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v9.5h13V10"/><path d="M10 19.5v-5h4v5"/></svg></span><span>Hosped<em>Ando</em></span></div>
@@ -871,6 +971,7 @@
     <div class="rotulo e e1">Planes y precios</div>
     <h2 class="e e2">Pagas según tu tamaño, <span class="acento">no según lo que vendes</span></h2>
     <div class="planes e e3" id="planes"></div>
+        <div class="modos-claro"><span><b>Panel:</b> respondes tú (te dejamos los mensajes listos)</span><span><b>Conversa:</b> responde el asistente · 500 conversaciones al mes, cada adicional $400</span><span><b>Lo que cobra Meta</b> por los mensajes que tú inicias va aparte</span></div>
     <div class="controles">
       <div class="e e4">
         <div class="ctrl"><div class="t">¿Cuántas habitaciones, cabañas o carpas? <span id="pUniTxt">8</span></div><input type="range" id="pUni" min="1" max="45" value="8"></div>
@@ -887,6 +988,30 @@
     </div>
   </section>
 
+  <!-- TUS PRIMEROS 15 DÍAS -->
+  <section class="dia oscuro" data-cap="Tu prueba" data-tit="Tus primeros 15 días" data-nota="<b>1 min.</b> Es la duda que más sale en las llamadas: «¿cuándo empiezan los 15 días?», «¿el día 16 me cobran?», «¿la cuenta la creo yo?». Recórrela de izquierda a derecha. Remarca: <b>«la cuenta la creas tú, a tu nombre, en esta llamada; nosotros te acompañamos»</b> y <b>«no se cobra nada sin que pongas tu tarjeta»</b>. Si dice que los 15 días se le van en montar todo: «por eso la dejamos lista juntos hoy, y la prueba sirve para vender de verdad».">
+    <div class="rotulo e e1">Así funciona la prueba gratis</div>
+    <h2 class="e e2">Tus primeros 15 días, <span class="acento">paso a paso</span></h2>
+    <div class="ruta3d">
+      <div class="pista3d">
+        <div class="hito tu"><span class="bola">🤝</span><small>Hoy · en esta llamada</small><b>Creas tu cuenta</b><p>Tú, a tu nombre, con nuestra ayuda. Cargamos habitaciones y tarifas. Sin tarjeta.</p></div>
+        <div class="hito"><span class="bola">🌐</span><small>Día 1 o 2</small><b>Tu web queda en línea</b><p>Pones el enlace en Instagram, WhatsApp y tu ficha de Google.</p></div>
+        <div class="hito"><span class="bola">📅</span><small>Días 2 al 15</small><b>Recibes reservas de verdad</b><p>La prueba no es de mentiras: tu web vende y tu calendario se llena.</p></div>
+        <div class="hito"><span class="bola">🔔</span><small>Días 10 y 14</small><b>Te avisamos antes</b><p>Te escribimos para que elijas tu plan con tiempo. Nada se cobra solo.</p></div>
+        <div class="hito"><span class="bola">✅</span><small>Día 16</small><b>Tú decides</b><p>Eliges plan y pones tu tarjeta. Si no, tu cuenta queda solo para consulta y tus datos se guardan.</p></div>
+      </div>
+    </div>
+    <div class="garantias e e5"><span>✓ Sin tarjeta para empezar</span><span>✓ Sin permanencia en el plan mensual</span><span>✓ Sin comisión por reserva</span><span>✓ Soporte de lunes a viernes, 8 a 18</span></div>
+  </section>
+
+  <!-- LO QUE MÁS NOS PREGUNTAN -->
+  <section class="dia" data-cap="Tus dudas" data-tit="Lo que más nos preguntan" data-nota="<b>1 a 2 min.</b> Salen de las preguntas que más se repiten en las videollamadas. No las leas todas: pregúntale <b>«¿qué te queda dando vueltas?»</b> y voltea solo esas tarjetas. Si nadie pregunta nada, voltea «¿El asistente inventa?» y «¿Tengo que dejar Booking?». Sobre la factura electrónica, sé honesto: todavía no está.">
+    <div class="rotulo e e1">Lo que más nos preguntan</div>
+    <h2 class="e e2">Tus dudas, <span class="acento">respondidas de frente</span></h2>
+    <div class="faq3d" id="faq3d"></div>
+    <div class="faq-pie e e5"><p class="mini">Toca una tarjeta para ver la respuesta. Tócala otra vez para volver.</p><button class="boton peq sec" id="bVoltear">Voltear todas</button></div>
+  </section>
+
   <!-- 11 · CIERRE -->
   <section class="dia oscuro cierre" data-cap="Empieza hoy" data-tit="Cierre" data-nota="<b>Cierre.</b> No preguntes «¿qué te pareció?». Pregunta: <b>«¿la creamos ahora?»</b>. Que escanee el QR con su celular o toque el botón. En esta misma llamada: cargan las habitaciones, publican la página y, antes de colgar, pone el enlace en su Instagram y en su perfil de Google. Sin ese paso no le llega nadie.">
     <div class="rejilla">
@@ -897,14 +1022,6 @@
         <div class="botones e e4">
           <a class="boton" id="ctaCrear" href="https://hoteles.desarrollandoando.com/crear-cuenta" target="_blank" rel="noopener">Crear mi cuenta gratis →</a>
           <a class="boton sec" id="ctaAgendar" href="https://hoteles.desarrollandoando.com/agendar" target="_blank" rel="noopener">Agendar otra videollamada</a>
-        </div>
-        <div class="faq e e5">
-          <details><summary>¿Sirve para mi glamping, finca u hostal?</summary><p>Sí. Cada carpa, cabaña o habitación tiene su espacio en el calendario y en tu página.</p></details>
-          <details><summary>¿Hay que instalar algo?</summary><p>No. Funciona en el navegador del celular o del computador.</p></details>
-          <details><summary>¿Me piden la clave del SIRE?</summary><p>Nunca. Los datos se toman en el check-in y el reporte te muestra lo pendiente.</p></details>
-          <details><summary>¿Qué pasa cuando termina la prueba?</summary><p>Si no eliges plan, el día 16 puedes ver tu información pero no cambiarla, y la página deja de recibir reservas. Guardamos tus datos 30 días.</p></details>
-          <details><summary>¿Hay permanencia?</summary><p>No en los planes mensuales. Pasas de Panel a Conversa cuando quieras.</p></details>
-          <details><summary>¿Y si tengo dudas después?</summary><p>Soporte de lunes a viernes de 8:00 a 18:00, manual paso a paso y hola@desarrollandoando.com.</p></details>
         </div>
       </div>
       <div class="qr e e3">
@@ -1692,6 +1809,101 @@
   const n0 = parseInt(hNum, 10);
   ir(n0 >= 1 && n0 <= dias.length ? n0 - 1 : 0, esPresentador);
   if (esPresentador && canal) canal.postMessage({ t: "hola" });
+})();
+</script>
+<script>
+/* ===== Capa visual 3D y dudas frecuentes (v3) ===== */
+(() => {
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const quieto = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  // --- fondo oscuro o claro según la diapositiva ---
+  const barra = $("#barra");
+  const modo = () => document.body.classList.toggle("modo-oscuro", barra.classList.contains("oscura"));
+  new MutationObserver(modo).observe(barra, { attributes: true, attributeFilter: ["class"] }); modo();
+
+  // --- malla 3D que ondula detrás de todo ---
+  const cv = $("#fondo3d"), cx = cv.getContext("2d");
+  let W = 0, H = 0, dpr = 1, mx = 0, my = 0, tmx = 0, tmy = 0;
+  const tam = () => { dpr = Math.min(devicePixelRatio || 1, 2); W = innerWidth; H = innerHeight; cv.width = W * dpr; cv.height = H * dpr; cx.setTransform(dpr, 0, 0, dpr, 0, 0); };
+  addEventListener("resize", tam); tam();
+  addEventListener("pointermove", (e) => { tmx = e.clientX / W - .5; tmy = e.clientY / H - .5; }, { passive: true });
+  const COLS = 54, FILAS = 26;
+  function pinta(t) {
+    mx += (tmx - mx) * .05; my += (tmy - my) * .05;
+    cx.clearRect(0, 0, W, H);
+    const oscuro = document.body.classList.contains("modo-oscuro");
+    const f = Math.min(W, H) * .9, horizonte = H * (.52 + my * .06), cxm = W / 2 - mx * 60;
+    for (let r = 0; r < FILAS; r++) {
+      const z = 1.2 + r * .32;
+      let ant = null;
+      for (let c = 0; c < COLS; c++) {
+        const x = (c / (COLS - 1) - .5) * 9;
+        const y = Math.sin(x * .9 + t * .00045 + r * .35) * .18 + Math.cos(z * 1.3 - t * .0003) * .14 - 1.25;
+        const sx = cxm + (x / z) * f, sy = horizonte - (y / z) * f;
+        const a = Math.max(0, 1 - r / FILAS) * (oscuro ? .55 : .22);
+        if (sx < -20 || sx > W + 20) { ant = null; continue; }
+        cx.fillStyle = oscuro ? `rgba(242,221,191,${a})` : `rgba(27,73,101,${a})`;
+        const rad = Math.max(.5, 2.2 / z);
+        cx.beginPath(); cx.arc(sx, sy, rad, 0, 6.283); cx.fill();
+        if (ant) { cx.strokeStyle = oscuro ? `rgba(95,168,211,${a * .35})` : `rgba(27,73,101,${a * .25})`; cx.lineWidth = .6; cx.beginPath(); cx.moveTo(ant[0], ant[1]); cx.lineTo(sx, sy); cx.stroke(); }
+        ant = [sx, sy];
+      }
+    }
+    if (!quieto && !document.hidden) requestAnimationFrame(pinta);
+  }
+  requestAnimationFrame(pinta);
+  document.addEventListener("visibilitychange", () => { if (!document.hidden && !quieto) requestAnimationFrame(pinta); });
+
+  // --- inclinación 3D al pasar el mouse ---
+  const SEL = ".marco-real,.flota,.captura,.qr,.wa,.serp,.plan,.camino,.cifra,.hito,.carta,.ventana:not(.navegador)";
+  let el = null, pulsado = false;
+  addEventListener("pointerdown", () => { pulsado = true; if (el) suelta(); }, { passive: true });
+  addEventListener("pointerup", () => { pulsado = false; }, { passive: true });
+  function prepara(n) {
+    if (n.dataset.tilt) return;
+    n.dataset.tilt = "1"; n.classList.add("tilt");
+    if (getComputedStyle(n).position === "static") n.style.position = "relative";
+    const b = document.createElement("span"); b.className = "brillo"; n.appendChild(b);
+    const p = n.parentElement; if (p && getComputedStyle(p).perspective === "none") p.style.perspective = "1300px";
+  }
+  function suelta() { if (!el) return; el.classList.remove("moviendo"); el.style.rotate = ""; el = null; }
+  if (!quieto && matchMedia("(hover: hover)").matches) addEventListener("pointermove", (e) => {
+    if (pulsado || $("#foco").classList.contains("on")) return;
+    const n = e.target.closest && e.target.closest(SEL);
+    if (n !== el) suelta();
+    if (!n || !n.closest(".dia.activa")) return;
+    prepara(n); el = n; n.classList.add("moviendo");
+    const r = n.getBoundingClientRect(), px = (e.clientX - r.left) / r.width - .5, py = (e.clientY - r.top) / r.height - .5;
+    const max = r.width > 500 ? 4 : 8, ang = Math.hypot(px, py) * 2 * max;
+    if (ang > .1) n.style.rotate = `${(-py).toFixed(3)} ${px.toFixed(3)} 0 ${ang.toFixed(2)}deg`;
+    n.style.setProperty("--gx", (px + .5) * 100 + "%"); n.style.setProperty("--gy", (py + .5) * 100 + "%");
+  }, { passive: true });
+
+  // --- webs reales: el marco gira al cambiar de web ---
+  const rImg = $("#rImg");
+  if (rImg) new MutationObserver(() => { const m = rImg.closest(".marco-real"); if (!m.closest(".dia.activa")) return; m.classList.remove("gira"); void m.offsetWidth; m.classList.add("gira"); }).observe(rImg, { attributes: true, attributeFilter: ["src"] });
+
+  // --- lo que más nos preguntan ---
+  const DUDAS = [
+    ["💳", "Precio", "¿Hay permanencia?", "<b>No en el plan mensual.</b> Cancelas cuando quieras y puedes pasar de Panel a Conversa en cualquier momento. Semestral y anual son pagos por adelantado con descuento."],
+    ["⏳", "Prueba", "¿Qué pasa el día 16?", "Te avisamos los días <b>10 y 14</b>. Si no eliges plan, tu cuenta queda solo para consulta y la web deja de recibir reservas. <b>Nada se cobra sin tu tarjeta.</b>"],
+    ["🤖", "Asistente", "¿El asistente inventa respuestas?", "Responde <b>solo con tu información</b>: tarifas, disponibilidad, horarios y políticas. Lo probamos juntos antes de conectarlo y lo que no sabe <b>te lo pasa</b>. Puedes tomar el chat cuando quieras."],
+    ["💬", "Asistente", "¿Qué son las 500 conversaciones?", "Conversa incluye <b>500 al mes</b>; cada una adicional cuesta <b>$400</b>. No se acumulan. Lo que cobra Meta por los mensajes que tú inicias va aparte, directo a Meta."],
+    ["🏦", "Pagos", "¿Cómo me pagan los huéspedes?", "Por <b>transferencia, Nequi o en el alojamiento</b>. El dinero llega <b>directo a ti</b>: nosotros no lo tocamos. El anticipo y la política de cancelación los defines tú."],
+    ["🔄", "Plataformas", "¿Tengo que dejar Booking o Airbnb?", "<b>No.</b> Con el channel manager (+$50.000 al mes) se conectan a tu mismo calendario: lo que se reserva en una se cierra en todas y <b>se acaban las reservas dobles</b>. Ellas siguen cobrando su comisión."],
+    ["🌐", "Tu web", "¿Puedo usar mi propio dominio?", "<b>Sí.</b> Tu web puede quedar en tu dominio (por ejemplo, www.tuhotel.com) o en uno gratis: tuhotel.desarrollandoando.com. Queda lista para Google desde el primer día."],
+    ["🏠", "Precio", "¿Cobran por cama o por reserva?", "<b>Ni lo uno ni lo otro.</b> Pagas una cuota fija según tus unidades (habitaciones, cabañas o carpas) y <b>0 % de comisión</b> por reserva, venga de donde venga."],
+    ["📋", "Ley", "¿Necesito RNT?", "<b>Sí</b>, la ley lo pide para ofrecer alojamiento. Lo registras en el panel y te avisamos antes de que venza. Los reportes TRA y SIRE salen del check-in; nunca te pedimos la clave del SIRE."],
+    ["🧾", "Ley", "¿Hace factura electrónica?", "<b>Todavía no.</b> Está en camino. Por ahora sigues facturando con tu sistema actual; preferimos decírtelo de frente."],
+  ];
+  const caja = $("#faq3d");
+  if (caja) {
+    caja.innerHTML = DUDAS.map(([i, c, q, a], k) => `<button class="carta" style="--k:${k}" aria-label="${q}"><span class="gira"><span class="cara frente"><i>${i}</i><span><small>${c}</small><b>${q}</b></span></span><span class="cara reves"><span>${a}</span></span></span></button>`).join("");
+    caja.addEventListener("click", (e) => { const c = e.target.closest(".carta"); if (c) c.classList.toggle("vuelta"); });
+    const b = $("#bVoltear");
+    b.onclick = () => { const todas = $$(".carta", caja), alguna = todas.some((c) => !c.classList.contains("vuelta")); todas.forEach((c) => c.classList.toggle("vuelta", alguna)); b.textContent = alguna ? "Volver todas" : "Voltear todas"; };
+  }
 })();
 </script>
 </body>
