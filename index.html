@@ -157,7 +157,16 @@
   .respuesta b{color:var(--terra)}
 
   /* ================= 3 · más huéspedes ================= */
-  .clientes{display:grid;grid-template-columns:1.2fr .8fr;gap:26px;margin-top:20px;align-items:start}
+  .clientes{display:grid;grid-template-columns:1fr 1fr;gap:26px;margin-top:20px;align-items:start}
+  .camino{padding:18px 22px}
+  .camino h3{font-size:19px;font-weight:800;color:var(--noche);margin-bottom:8px}
+  .camino dl{margin:0}
+  .camino dt{font-size:12.5px;font-weight:800;color:#A8442E;margin-top:9px}
+  .camino dd{margin:1px 0 0;font-size:15px;line-height:1.42;color:var(--noche)}
+  .verdad{margin-top:14px;padding:12px 18px;border-radius:16px;background:#F3FBF6;border:1px solid #CDE9D8;font-size:14.5px;line-height:1.45;max-width:100%}
+  .asistente{display:grid;grid-template-columns:auto 1fr;gap:56px;align-items:center}
+  .prueba-a{margin-top:16px;font-size:15px;line-height:1.45;color:#dce8ef}
+  .prueba-a b{color:var(--crema)}
   .canales{display:grid;grid-template-columns:1fr 1fr;gap:10px}
   .canales .acc{padding:11px 14px}
   .canales .acc.on{border-color:var(--verde);background:#F3FBF6}
@@ -596,7 +605,7 @@
   @media (max-width:980px){
     body{overflow:auto}
     .dia{padding:76px 18px 96px;justify-content:flex-start}
-    .seo,.reparto,.clientes,.canales,.apertura .rejilla,.cierre .rejilla,.dos,.tres,.controles,.escenario,.franca,.faq,.panel-p .rejilla{grid-template-columns:1fr}
+    .seo,.reparto,.clientes,.asistente,.canales,.apertura .rejilla,.cierre .rejilla,.dos,.tres,.controles,.escenario,.franca,.faq,.panel-p .rejilla{grid-template-columns:1fr}
     .vitrina{display:none}
     .kpis,.pasos,.planes{grid-template-columns:1fr 1fr}
     .linea-t{grid-template-columns:repeat(5,minmax(60px,1fr));overflow-x:auto}
@@ -660,10 +669,110 @@
   .foco img{max-width:100%;max-height:92vh;border-radius:14px;box-shadow:0 40px 90px -20px rgba(0,0,0,.7)}
   .foco button{position:absolute;top:18px;right:22px;width:40px;height:40px;border-radius:20px;border:none;background:#fff;font-size:18px;cursor:pointer}
   @media (max-width:900px){.comis,.galeria{grid-template-columns:1fr}.cifra{grid-template-columns:110px 1fr}.vitrina.real .flota{display:none}}
+
+  /* ================= capa visual 3D (v3) ================= */
+  .capa-oscura{position:fixed;inset:0;z-index:0;opacity:0;transition:opacity .9s var(--ease);background:radial-gradient(1200px 700px at 80% -10%,#24607f 0%,transparent 60%),radial-gradient(900px 600px at -10% 110%,#3a2b35 0%,transparent 55%),var(--noche)}
+  .capa-oscura::before,.capa-oscura::after{content:"";position:absolute;width:46vmax;height:46vmax;border-radius:50%;filter:blur(70px);opacity:.38;animation:orbe 22s ease-in-out infinite alternate}
+  .capa-oscura::before{background:radial-gradient(circle,#2f7fa8,transparent 65%);top:-14vmax;right:-8vmax}
+  .capa-oscura::after{background:radial-gradient(circle,#C8553D,transparent 65%);bottom:-18vmax;left:-10vmax;opacity:.22;animation-duration:28s}
+  @keyframes orbe{to{transform:translate3d(-8vmax,6vmax,0) scale(1.15)}}
+  body.modo-oscuro .capa-oscura{opacity:1}
+  .capa-clara{position:fixed;inset:0;z-index:0;pointer-events:none;background:radial-gradient(700px 500px at 88% 8%,rgba(95,168,211,.16),transparent 70%),radial-gradient(800px 600px at 4% 96%,rgba(224,122,95,.12),transparent 70%)}
+  .fondo3d{position:fixed;inset:0;z-index:1;pointer-events:none;width:100%;height:100%}
+  .escena{z-index:2;perspective:1900px;perspective-origin:50% 45%}
+  .oscuro:not(.fotofondo){background:transparent}
+  .dia{transform:translate3d(7%,0,-360px) rotateY(-13deg);transform-origin:50% 50%;filter:blur(2px);transition:opacity .8s var(--ease),transform .9s var(--ease),filter .8s var(--ease),visibility 0s .9s}
+  .dia.antes{transform:translate3d(-7%,0,-360px) rotateY(13deg)}
+  .dia.activa{transform:none;filter:none;transition:opacity .8s var(--ease),transform .9s var(--ease),filter .8s var(--ease),visibility 0s}
+
+  /* entradas con profundidad */
+  .e{transform:perspective(900px) translate3d(0,26px,-40px) rotateX(16deg);transform-origin:50% 100%}
+  @keyframes entra{to{opacity:1;transform:none}}
+
+  /* titulares con brillo */
+  h1 .acento,h2 .acento{background:linear-gradient(100deg,var(--terra) 0%,var(--terra2) 28%,#F0A35A 50%,var(--terra2) 72%,var(--terra) 100%);background-size:260% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;-webkit-box-decoration-break:clone;box-decoration-break:clone;animation:brilla 7s linear infinite}
+  .oscuro h1 .acento,.oscuro h2 .acento{background-image:linear-gradient(100deg,var(--crema) 0%,#fff6e8 30%,#F3C77A 50%,#fff6e8 70%,var(--crema) 100%)}
+  @keyframes brilla{to{background-position:-260% 0}}
+  .oscuro h1,.oscuro h2{text-shadow:0 20px 60px rgba(0,0,0,.35)}
+
+  /* botones con destello */
+  .boton{position:relative;overflow:hidden;isolation:isolate}
+  .boton::after{content:"";position:absolute;inset:-2px;z-index:-1;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.38) 50%,transparent 70%);transform:translateX(-130%);animation:barrido 5s ease-in-out 1.5s infinite}
+  .boton.sec::after{display:none}
+  @keyframes barrido{0%,62%{transform:translateX(-130%)}100%{transform:translateX(130%)}}
+
+  /* inclinación 3D al pasar el mouse */
+  .tilt{transition:rotate .5s var(--ease),box-shadow .5s var(--ease);will-change:rotate}
+  .tilt.moviendo{transition:rotate .08s linear,box-shadow .3s}
+  .brillo{position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:5;opacity:0;transition:opacity .4s;background:radial-gradient(420px circle at var(--gx,50%) var(--gy,50%),rgba(255,255,255,.28),transparent 45%);mix-blend-mode:soft-light}
+  .tilt.moviendo .brillo{opacity:1}
+
+  /* apertura: la web flota en el espacio */
+  .vitrina.real .marco-real{box-shadow:0 60px 120px -30px rgba(0,0,0,.75),0 0 0 1px rgba(255,255,255,.08),0 0 80px -10px rgba(95,168,211,.35)}
+  .vitrina.real::before{content:"";position:absolute;left:8%;right:8%;bottom:-8%;height:60px;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.55),transparent);filter:blur(10px);z-index:-1}
+  .flota{backdrop-filter:blur(10px) saturate(1.3);background:rgba(255,255,255,.9);box-shadow:0 40px 80px -30px rgba(0,0,0,.6),0 0 0 1px rgba(255,255,255,.6) inset}
+
+  /* webs reales: marco en 3D con reflejo */
+  .galeria{perspective:1700px}
+  .marco-real.grande{transform:rotateY(6deg) rotateX(2deg);transform-origin:0 50%;box-shadow:0 50px 100px -40px rgba(15,44,63,.55),0 0 0 1px rgba(15,44,63,.06);-webkit-box-reflect:below 10px linear-gradient(transparent 88%,rgba(255,255,255,.16))}
+  .marco-real.grande.gira{animation:gira .75s var(--ease);opacity:1}
+  @keyframes gira{0%{transform:rotateY(6deg) rotateX(2deg)}45%{transform:rotateY(-24deg) rotateX(4deg) translateZ(-120px);opacity:.4}100%{transform:rotateY(6deg) rotateX(2deg)}}
+
+  /* precios: tarjetas con volumen */
+  .planes{perspective:1200px}
+  .plan.on{transform:translateY(-10px) translateZ(30px);box-shadow:0 34px 60px -26px rgba(200,85,61,.6),0 0 0 4px rgba(200,85,61,.08)}
+  .modos-claro{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:12px;font-size:13.5px;color:var(--gris)}
+  .modos-claro span b{color:var(--noche)}
+
+  /* cierre: QR que levita */
+  .cierre .rejilla{perspective:1400px}
+  .activa .qr{animation:levita 6s ease-in-out 1.2s infinite}
+  @keyframes levita{50%{translate:0 -10px}}
+  .qr{box-shadow:0 50px 100px -30px rgba(0,0,0,.7),0 0 90px -20px rgba(242,221,191,.45)}
+
+  /* ================= tus primeros 15 días ================= */
+  .ruta3d{position:relative;margin-top:min(34px,3.6vh);perspective:1300px}
+  .pista3d{display:grid;grid-template-columns:repeat(5,1fr);gap:16px;transform:rotateX(14deg);transform-origin:50% 100%;transform-style:preserve-3d;position:relative}
+  .pista3d::before{content:"";position:absolute;left:4%;right:4%;top:34px;height:4px;border-radius:4px;background:linear-gradient(90deg,var(--crema),var(--terra2),var(--terra));transform:translateZ(-1px);opacity:.75}
+  .hito{position:relative;padding:62px 16px 18px;border-radius:20px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);backdrop-filter:blur(8px);opacity:0;transform:translate3d(0,40px,-80px)}
+  .activa .hito{animation:hito .9s var(--ease) forwards}
+  .activa .hito:nth-child(1){animation-delay:.35s}.activa .hito:nth-child(2){animation-delay:.55s}.activa .hito:nth-child(3){animation-delay:.75s}.activa .hito:nth-child(4){animation-delay:.95s}.activa .hito:nth-child(5){animation-delay:1.15s}
+  @keyframes hito{to{opacity:1;transform:translate3d(0,0,0)}}
+  .hito .bola{position:absolute;top:16px;left:16px;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-size:18px;background:linear-gradient(135deg,var(--terra),var(--cobre));box-shadow:0 10px 24px -6px rgba(200,85,61,.7),0 0 0 6px rgba(200,85,61,.15)}
+  .hito small{display:block;font-size:11.5px;font-weight:800;letter-spacing:1.4px;text-transform:uppercase;color:var(--crema)}
+  .hito b{display:block;font-size:17px;line-height:1.25;margin-top:6px;color:#fff}
+  .hito p{font-size:13.5px;line-height:1.5;color:#c9dbe6;margin-top:6px}
+  .hito.tu{border-color:rgba(242,221,191,.55);background:rgba(242,221,191,.1)}
+  .garantias{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+  .garantias span{display:inline-flex;align-items:center;gap:8px;font-size:13.5px;font-weight:700;color:var(--crema);background:rgba(242,221,191,.1);border:1px solid rgba(242,221,191,.3);padding:8px 14px;border-radius:999px}
+
+  /* ================= lo que más nos preguntan ================= */
+  .faq3d{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-top:min(24px,2.6vh);perspective:1400px}
+  .carta{position:relative;height:min(188px,24vh);min-height:150px;border:none;background:none;padding:0;text-align:left;cursor:pointer;opacity:0;transform:translate3d(0,30px,-60px) rotateX(20deg)}
+  .activa .carta{animation:hito .8s var(--ease) forwards}
+  .activa .carta:nth-child(n){animation-delay:calc(var(--k,0) * 60ms + .3s)}
+  .carta .gira{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .8s var(--ease)}
+  .carta.vuelta .gira{transform:rotateY(180deg)}
+  .carta .cara{position:absolute;inset:0;border-radius:18px;padding:16px;backface-visibility:hidden;-webkit-backface-visibility:hidden;display:flex;flex-direction:column;overflow:hidden}
+  .carta .frente{background:#fff;border:1px solid var(--borde);box-shadow:var(--sombra-s);justify-content:space-between}
+  .carta .frente i{font-style:normal;font-size:26px;line-height:1}
+  .carta .frente b{font-size:15.5px;line-height:1.3;color:var(--noche);font-weight:800}
+  .carta .frente small{display:block;margin-bottom:4px;font-size:11px;font-weight:800;letter-spacing:1.2px;text-transform:uppercase;color:var(--cobre)}
+  .carta .reves{transform:rotateY(180deg);background:linear-gradient(150deg,var(--azul),var(--noche));color:#e6eff5;font-size:13px;line-height:1.5;justify-content:center;box-shadow:0 30px 60px -28px rgba(15,44,63,.8)}
+  .carta .reves b{color:var(--crema)}
+  .carta:hover .frente{border-color:var(--terra2)}
+  .faq-pie{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-top:16px}
+
+  @media (max-width:980px){.pista3d{grid-template-columns:1fr;transform:none}.pista3d::before{display:none}.faq3d{grid-template-columns:repeat(2,1fr)}.marco-real.grande{transform:none;-webkit-box-reflect:none}.dia,.dia.antes{transform:translate3d(0,30px,-120px)}}
+  @media (min-width:981px) and (max-height:820px){.hito{padding:54px 14px 12px}.hito p{font-size:12.5px}.carta{min-height:128px}}
+  @media (prefers-reduced-motion:reduce){.dia,.dia.antes,.e,.hito,.carta{transform:none!important;filter:none!important;opacity:1}.fondo3d{display:none}.tilt{rotate:none!important}.boton::after{display:none}}
 </style>
 </head>
 <body>
 
+<div class="capa-clara" aria-hidden="true"></div>
+<div class="capa-oscura" aria-hidden="true"></div>
+<canvas class="fondo3d" id="fondo3d" aria-hidden="true"></canvas>
 <div class="progreso" id="progreso"></div>
 <header class="barra" id="barra">
   <div class="marca"><span class="logo"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v9.5h13V10"/><path d="M10 19.5v-5h4v5"/></svg></span><span>Hosped<em>Ando</em></span></div>
@@ -760,6 +869,22 @@
     </div>
   </section>
 
+  <!-- MÁS HUÉSPEDES -->
+  <section class="dia" data-cap="Más huéspedes" data-tit="¿Cómo te llegan más huéspedes?" data-nota="<b>1 min 30 s.</b> Pregunta primero: <b>«¿por dónde te llegan hoy las reservas?»</b>. Abre solo dos o tres caminos: el que ya usa y los que le faltan. En cada uno lee qué hacemos nosotros, qué le toca y cuándo se nota.<br><br>Si pregunta <b>«¿me lo garantizan?»</b>: «Un número de reservas no te lo puede garantizar nadie. Lo que sí hacemos es dejarte la web lista, acompañarte y mostrarte cómo va». No prometas duplicar ni triplicar.">
+    <div class="rotulo e e1">La pregunta que todos nos hacen</div>
+    <h2 class="e e2">¿Cómo te llegan <span class="acento">más huéspedes</span>?</h2>
+    <div class="clientes">
+      <div class="e e3">
+        <div class="canales" id="canales"></div>
+      </div>
+      <div class="e e4">
+        <div class="tarjeta camino" id="camino" aria-live="polite"></div>
+        <div class="caso"><small>Nuestro pionero · Manizales</small><b>Glamping León Dormido</b> recibe miles de solicitudes de reserva y cotización al mes. Su resultado no es una promesa para todos.</div>
+      </div>
+    </div>
+    <div class="verdad e e5"><b>¿Lo garantizamos?</b> Nadie puede garantizarte un número de reservas. Sí te dejamos la web lista, te acompañamos y ves cómo te encuentran.</div>
+  </section>
+
   <!-- 4 · GOOGLE -->
   <section class="dia" data-cap="Google y Maps" data-tit="Google y Maps llevan a tu web" data-nota="<b>1 min 30 s.</b> Pregunta: «¿qué pasa hoy cuando alguien toca Sitio web en tu ficha de Google?» (muchos llevan a Facebook o a Booking). Toca los pasos en orden: cada uno se ilumina en el resultado. Remata: <b>«te acompañamos a dejar tu ficha con las mejores prácticas y a que todo lleve a tu web»</b>. Sé honesto: Google tarda semanas y nadie garantiza el primer lugar. La captura de abajo es el panel real.">
     <div class="rotulo e e1">Google y Google Maps · te acompañamos</div>
@@ -787,6 +912,29 @@
         <div class="pasos-seo" id="pasosSeo"></div>
         <div class="explica" id="explicaSeo" style="min-height:58px"><b>Te asesoramos</b> para dejar tu ficha de Google Maps y tu perfil de empresa con las mejores prácticas, y que cada búsqueda termine <b>en tu web</b>. Toca cada paso.</div>
         <button class="captura" data-foto="assets/reales/panel-google.jpg"><img src="assets/reales/panel-google.jpg" alt=""><span><b>📸 El panel real · Aparecer en Google</b>Cada página con su puntaje y qué corregir para salir mejor en Google.</span></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ASISTENTE (FLOW) -->
+  <section class="dia oscuro" data-cap="Tu asistente" data-tit="Asistente de WhatsApp" data-nota="<b>1 min 30 s.</b> Pregunta: <b>«¿quién contesta cuando te escriben a las 11 de la noche?»</b>. La conversación corre sola; guarda silencio unos segundos. Señala el final: lo que no sabe, te lo pasa.<br><br><b>Si le da desconfianza:</b> «responde con tu información y lo probamos juntos antes de conectarlo». No digas que nunca se equivoca.<br><b>Si le preocupa su equipo:</b> «quita lo repetitivo; las personas siguen atendiendo».<br><br>Se llama Flow y viene en el plan Conversa. La conversación y las tarifas son de ejemplo.">
+    <div class="asistente">
+      <div class="e e3">
+        <div class="wa"><div class="cab"><i>H</i><div><b data-v="aloj">Tu alojamiento</b><small>Asistente · responde al instante</small></div></div>
+          <div class="cuerpo" id="chat"><div class="escribe" id="escribe"><i></i><i></i><i></i></div></div></div>
+        <p class="mini" style="margin-top:8px;color:#9fb6c4;text-align:center">Conversación y tarifas de ejemplo</p>
+      </div>
+      <div>
+        <div class="rotulo e e1">Asistente con inteligencia artificial</div>
+        <h2 class="e e2">Te escriben a las 11 de la noche <span class="acento">y reciben respuesta</span></h2>
+        <div class="beneficios e e4">
+          <div class="beneficio"><i>💬</i><div><b>WhatsApp, Instagram y Facebook</b><span>Responde al instante, a cualquier hora y a varias personas a la vez.</span></div></div>
+          <div class="beneficio"><i>📅</i><div><b>Responde con tu información</b><span>Consulta tus tarifas, tu disponibilidad, tus horarios y tus políticas.</span></div></div>
+          <div class="beneficio"><i>🤝</i><div><b>Tú sigues al mando</b><span>Ves las conversaciones y puedes tomarlas. Lo que necesita una persona, te lo pasa.</span></div></div>
+        </div>
+        <div class="prueba-a e e5"><b>Pruébalo gratis: 15 días o 50 conversaciones</b>, lo que pase primero. Después, el plan Conversa incluye 500 al mes.</div>
+        <div class="botones e e6" style="margin-top:14px"><button class="boton" id="bFlow">▶ Ver la conversación</button></div>
+        <p class="mini e e6" style="margin-top:12px;color:#9fb6c4">¿Prefieres responder tú? Con el plan <b style="color:#fff">Panel</b> te dejamos los mensajes listos para enviar.</p>
       </div>
     </div>
   </section>
@@ -823,10 +971,11 @@
     <div class="rotulo e e1">Planes y precios</div>
     <h2 class="e e2">Pagas según tu tamaño, <span class="acento">no según lo que vendes</span></h2>
     <div class="planes e e3" id="planes"></div>
+        <div class="modos-claro"><span><b>Panel:</b> respondes tú (te dejamos los mensajes listos)</span><span><b>Conversa:</b> responde el asistente · 500 conversaciones al mes, cada adicional $400</span><span><b>Lo que cobra Meta</b> por los mensajes que tú inicias va aparte</span></div>
     <div class="controles">
       <div class="e e4">
         <div class="ctrl"><div class="t">¿Cuántas habitaciones, cabañas o carpas? <span id="pUniTxt">8</span></div><input type="range" id="pUni" min="1" max="45" value="8"></div>
-        <div class="ctrl"><div class="t">¿Quién responde tu WhatsApp?</div><div class="seg" id="pModo"><button data-m="panel" class="on">Panel<small>Respondo yo</small></button><button data-m="conversa">Conversa<small>Responde Flow</small></button></div></div>
+        <div class="ctrl"><div class="t">¿Quién responde tu WhatsApp?</div><div class="seg" id="pModo"><button data-m="panel" class="on">Panel<small>Respondo yo</small></button><button data-m="conversa">Conversa<small>Responde el asistente</small></button></div></div>
         <div class="ctrl"><div class="t">¿Vendes también en Booking, Airbnb o Expedia?</div><div class="seg" id="pCm"><button data-c="no" class="on">Solo directo<small>sin channel manager</small></button><button data-c="si">Sí, conectarlas<small>channel manager +$50.000/mes</small></button></div></div>
         <div class="ctrl"><div class="t">¿Cómo quieres pagar?</div><div class="seg" id="pPago"><button data-p="mes" class="on">Mensual<small>sin permanencia</small></button><button data-p="sem">Semestral<small>10 % menos</small></button><button data-p="anual">Anual<small>pagas 10, usas 12</small></button></div></div>
         <div class="ctrl" style="display:flex;gap:18px;align-items:center;flex-wrap:wrap">
@@ -839,6 +988,30 @@
     </div>
   </section>
 
+  <!-- TUS PRIMEROS 15 DÍAS -->
+  <section class="dia oscuro" data-cap="Tu prueba" data-tit="Tus primeros 15 días" data-nota="<b>1 min.</b> Es la duda que más sale en las llamadas: «¿cuándo empiezan los 15 días?», «¿el día 16 me cobran?», «¿la cuenta la creo yo?». Recórrela de izquierda a derecha. Remarca: <b>«la cuenta la creas tú, a tu nombre, en esta llamada; nosotros te acompañamos»</b> y <b>«no se cobra nada sin que pongas tu tarjeta»</b>. Si dice que los 15 días se le van en montar todo: «por eso la dejamos lista juntos hoy, y la prueba sirve para vender de verdad».">
+    <div class="rotulo e e1">Así funciona la prueba gratis</div>
+    <h2 class="e e2">Tus primeros 15 días, <span class="acento">paso a paso</span></h2>
+    <div class="ruta3d">
+      <div class="pista3d">
+        <div class="hito tu"><span class="bola">🤝</span><small>Hoy · en esta llamada</small><b>Creas tu cuenta</b><p>Tú, a tu nombre, con nuestra ayuda. Cargamos habitaciones y tarifas. Sin tarjeta.</p></div>
+        <div class="hito"><span class="bola">🌐</span><small>Día 1 o 2</small><b>Tu web queda en línea</b><p>Pones el enlace en Instagram, WhatsApp y tu ficha de Google.</p></div>
+        <div class="hito"><span class="bola">📅</span><small>Días 2 al 15</small><b>Recibes reservas de verdad</b><p>La prueba no es de mentiras: tu web vende y tu calendario se llena.</p></div>
+        <div class="hito"><span class="bola">🔔</span><small>Días 10 y 14</small><b>Te avisamos antes</b><p>Te escribimos para que elijas tu plan con tiempo. Nada se cobra solo.</p></div>
+        <div class="hito"><span class="bola">✅</span><small>Día 16</small><b>Tú decides</b><p>Eliges plan y pones tu tarjeta. Si no, tu cuenta queda solo para consulta y tus datos se guardan.</p></div>
+      </div>
+    </div>
+    <div class="garantias e e5"><span>✓ Sin tarjeta para empezar</span><span>✓ Sin permanencia en el plan mensual</span><span>✓ Sin comisión por reserva</span><span>✓ Soporte de lunes a viernes, 8 a 18</span></div>
+  </section>
+
+  <!-- LO QUE MÁS NOS PREGUNTAN -->
+  <section class="dia" data-cap="Tus dudas" data-tit="Lo que más nos preguntan" data-nota="<b>1 a 2 min.</b> Salen de las preguntas que más se repiten en las videollamadas. No las leas todas: pregúntale <b>«¿qué te queda dando vueltas?»</b> y voltea solo esas tarjetas. Si nadie pregunta nada, voltea «¿El asistente inventa?» y «¿Tengo que dejar Booking?». Sobre la factura electrónica, sé honesto: todavía no está.">
+    <div class="rotulo e e1">Lo que más nos preguntan</div>
+    <h2 class="e e2">Tus dudas, <span class="acento">respondidas de frente</span></h2>
+    <div class="faq3d" id="faq3d"></div>
+    <div class="faq-pie e e5"><p class="mini">Toca una tarjeta para ver la respuesta. Tócala otra vez para volver.</p><button class="boton peq sec" id="bVoltear">Voltear todas</button></div>
+  </section>
+
   <!-- 11 · CIERRE -->
   <section class="dia oscuro cierre" data-cap="Empieza hoy" data-tit="Cierre" data-nota="<b>Cierre.</b> No preguntes «¿qué te pareció?». Pregunta: <b>«¿la creamos ahora?»</b>. Que escanee el QR con su celular o toque el botón. En esta misma llamada: cargan las habitaciones, publican la página y, antes de colgar, pone el enlace en su Instagram y en su perfil de Google. Sin ese paso no le llega nadie.">
     <div class="rejilla">
@@ -849,14 +1022,6 @@
         <div class="botones e e4">
           <a class="boton" id="ctaCrear" href="https://hoteles.desarrollandoando.com/crear-cuenta" target="_blank" rel="noopener">Crear mi cuenta gratis →</a>
           <a class="boton sec" id="ctaAgendar" href="https://hoteles.desarrollandoando.com/agendar" target="_blank" rel="noopener">Agendar otra videollamada</a>
-        </div>
-        <div class="faq e e5">
-          <details><summary>¿Sirve para mi glamping, finca u hostal?</summary><p>Sí. Cada carpa, cabaña o habitación tiene su espacio en el calendario y en tu página.</p></details>
-          <details><summary>¿Hay que instalar algo?</summary><p>No. Funciona en el navegador del celular o del computador.</p></details>
-          <details><summary>¿Me piden la clave del SIRE?</summary><p>Nunca. Los datos se toman en el check-in y el reporte te muestra lo pendiente.</p></details>
-          <details><summary>¿Qué pasa cuando termina la prueba?</summary><p>Si no eliges plan, el día 16 puedes ver tu información pero no cambiarla, y la página deja de recibir reservas. Guardamos tus datos 30 días.</p></details>
-          <details><summary>¿Hay permanencia?</summary><p>No en los planes mensuales. Pasas de Panel a Conversa cuando quieras.</p></details>
-          <details><summary>¿Y si tengo dudas después?</summary><p>Soporte de lunes a viernes de 8:00 a 18:00, manual paso a paso y hola@desarrollandoando.com.</p></details>
         </div>
       </div>
       <div class="qr e e3">
@@ -921,25 +1086,6 @@
   </section>
 
   <!-- 3 · MÁS HUÉSPEDES -->
-  <section class="dia-oculta" data-cap="Más huéspedes" data-tit="Cómo te llegan más clientes" data-nota="<b>1 min 30 s.</b> Antes de tocar nada pregunta: «¿por dónde te llegan hoy las reservas?». Toca solo los canales que hoy <b>no</b> usa: cada uno suma una reserva de ejemplo. Cierra con el caso de León Dormido y con «tu parte»: si no comparte el enlace, no llega nadie. No prometas cifras.">
-    <div class="rotulo e e1">Más huéspedes</div>
-    <h2 class="e e2">Más reservas para <span class="acento" data-v="aloj">tu alojamiento</span>: te encuentran, te escriben y reservan</h2>
-    <div class="clientes">
-      <div class="e e3">
-        <div class="canales" id="canales"></div>
-        <div class="explica" id="explica">Toca por dónde te puede llegar un huésped que hoy <b>se te está yendo</b>.</div>
-        <div class="tu-parte"><b>Tu parte, 5 minutos:</b><span>el enlace en tu Instagram</span><span>en tu perfil de Google</span><span>cada vez que te pidan precio</span></div>
-      </div>
-      <div class="e e4">
-        <div class="tarjeta feed">
-          <div class="cab"><div><small>Reservas nuevas · ejemplo</small><b data-v="aloj">tu alojamiento</b></div><div class="num" id="fNum">0</div></div>
-          <ul id="feed"></ul>
-          <div class="pie-f"><span class="mini">Todas caen al mismo calendario, sin cruces.</span><button id="fReset">Empezar de nuevo</button></div>
-        </div>
-        <div class="caso"><small>Caso real · Manizales</small><b>Glamping León Dormido</b> trabaja con nosotros: recibe miles de solicitudes de reserva y cotización al mes, su ocupación es muy alta y hay reservas que llegan con 1 y 2 meses de anticipación.</div>
-      </div>
-    </div>
-  </section>
 
   <!-- 5 · TU WEB -->
   <section class="dia-oculta" data-cap="Tu página web" data-tit="Tu web sin comisión" data-nota="<b>1 min 30 s.</b> Toca <b>«Ver su web en grande»</b>: es la web de SU alojamiento, con su nombre, su ciudad y su enlace. Bájala despacio (Alojamientos, Experiencias, Cómo llegar) y ciérrala con Esc. Si quiere ver webs reales, abre una de las cuatro de abajo (Zielo, Villa Sarita, Guadalupe o León Dormido), según se parezca a su alojamiento. Las fotos son de ejemplo según su tipo (finca, glamping, hotel o playa): «aquí van las tuyas». Luego cambia un estilo y pasa a «Celular»: «así reserva tu huésped desde Instagram». Toca «Buscar fechas» y «Reservar»: entra sola al calendario, sin comisión. Luego la calculadora: si tiene pocas reservas, usa <b>«Noches vacías»</b> con sus números («¿cuántas noches se te quedan vacías en un mes normal?»); si ya vende por Booking o Airbnb, usa <b>«Comisiones»</b>. Fotos y precios son de ejemplo: los suyos los carga él.">
@@ -961,26 +1107,6 @@
   </section>
 
   <!-- 6 · FLOW -->
-  <section class="dia-oculta oscuro" data-cap="WhatsApp con IA" data-tit="Flow" data-nota="<b>45 s.</b> Toca «Ver a Flow en acción» y deja que corra en silencio unos segundos. Aclara: es el plan Conversa; en Panel respondes tú y la plataforma te deja los mensajes listos. La conversación y las tarifas son de ejemplo.">
-    <div class="dos" style="grid-template-columns:auto 1fr;gap:56px;align-items:center;margin-top:0">
-      <div class="e e3">
-        <div class="wa"><div class="cab"><i>H</i><div><b data-v="aloj">Tu alojamiento</b><small>Flow · responde al instante</small></div></div>
-          <div class="cuerpo" id="chat"><div class="escribe" id="escribe"><i></i><i></i><i></i></div></div></div>
-        <p class="mini" style="margin-top:10px;color:#9fb6c4;text-align:center">Conversación y tarifas de ejemplo</p>
-      </div>
-      <div>
-        <div class="rotulo e e1">WhatsApp con inteligencia artificial · plan Conversa</div>
-        <h2 class="e e2">Flow responde por ti, <span class="acento">incluso a las 11 de la noche</span></h2>
-        <div class="beneficios e e4">
-          <div class="beneficio"><i>🕑</i><div><b>A cualquier hora</b><span>Responde mientras tú descansas o atiendes a tus huéspedes.</span></div></div>
-          <div class="beneficio"><i>📅</i><div><b>Con tu disponibilidad real</b><span>Mira qué está libre y cotiza con tus tarifas.</span></div></div>
-          <div class="beneficio"><i>🤝</i><div><b>Te deja la reserva lista</b><span>Tú la confirmas. Si el huésped pide hablar con alguien, te pasa la conversación.</span></div></div>
-        </div>
-        <div class="botones e e5" style="margin-top:24px"><button class="boton" id="bFlow">▶ Ver a Flow en acción</button></div>
-        <p class="lead e e6" style="font-size:14.5px;margin-top:18px">¿Prefieres responder tú? Con el plan <b style="color:#fff">Panel</b> la plataforma te deja listos los mensajes de confirmación, recordatorio de check-in, saldo pendiente y agradecimiento.</p>
-      </div>
-    </div>
-  </section>
 
   <!-- 8 · HUÉSPED -->
   <section class="dia-oculta" data-cap="Recepción" data-tit="Recorrido del huésped" data-nota="<b>1 min.</b> Recorre los 5 pasos con «Siguiente». En el 2 resalta: «firma desde su celular». En el 5: «nunca te pedimos la clave del SIRE».">
@@ -995,7 +1121,7 @@
     <div class="rotulo e e1">Cómo empiezas</div>
     <h2 class="e e2">De cero a recibir reservas, <span class="acento">en una tarde</span></h2>
     <div class="pasos">
-      <div class="paso e e2"><span class="t">1 minuto · sin tarjeta</span><h3>Crea tu cuenta</h3><p>Nombre, correo y contraseña. Empiezan tus 15 días gratis con todo incluido (menos Flow).</p></div>
+      <div class="paso e e2"><span class="t">1 minuto · sin tarjeta</span><h3>Crea tu cuenta</h3><p>Nombre, correo y contraseña. Empiezan tus 15 días gratis con todo incluido y 50 conversaciones del asistente.</p></div>
       <div class="paso e e3"><span class="t">unos 25 minutos</span><h3>Configura</h3><p>La IA te ayuda con habitaciones, tarifas, políticas y fotos. O lo hacemos contigo en videollamada.</p></div>
       <div class="paso e e4"><span class="t">un clic</span><h3>Publica tu página</h3><p>Compártela en WhatsApp, Instagram y Google, y recibe reservas directas.</p></div>
       <div class="paso e e5"><span class="t">sin permanencia</span><h3>Elige tu plan</h3><p>Antes de que termine la prueba. Te avisamos el día 10 y el 14.</p></div>
@@ -1098,6 +1224,7 @@
     if (!esPresentador) { try { history.replaceState(null, "", location.pathname + "#" + (i + 1)); } catch { /* archivo local */ } }
     if (i === 0) contar();
     if (i === dias.length - 1) setTimeout(confeti, 450);
+    if (!esPresentador && !flowVisto && dias[i].querySelector("#chat")) { flowVisto = true; setTimeout(verFlow, 900); }
     if (dias[i].querySelector("#linea")) pintarRuta();
     pintarPresentador();
     if (canal && !desdeCanal) canal.postMessage({ t: "ir", i, inicio });
@@ -1264,44 +1391,31 @@
     a.className = "aviso mal"; a.textContent = "No hay otra habitación libre esas noches: no se puede mover.";
   };
 
-  // ---------- 3 · Más huéspedes (solo funciones que ya existen; sin cifras) ----------
+  // ---------- Más huéspedes: qué hacemos, qué le toca y cuándo se nota (sin prometer cifras) ----------
   const CANALES = [
-    { k: "insta", ic: "📲", f: "#FCE8EF", t: "Desde tu Instagram", s: "El enlace de tu página en la bio", o: "pagina", origen: "Instagram → tu página", sello: "0 % comisión",
-      x: () => "Pones el enlace de tu página en la bio y en tus historias. Quien te descubre <b>ve qué está libre y reserva ahí mismo</b>, sin esperar a que le contestes." },
-    { k: "google", ic: "🔎", f: "#EAF0FD", t: "Desde Google", s: "Tu web con tu nombre y tu dirección", o: "pagina", origen: "Google → tu web", sello: "0 % comisión",
-      x: () => `Tu web propia va en tu perfil de Google Maps. Quien busca dónde quedarse en ${esc(datos.ciudad || "tu zona")} y te encuentra, <b>entra a tu web y reserva</b>. Pocos alojamientos tienen esa carta de presentación.` },
-    { k: "ota", ic: "🌍", f: "#EEF2FF", t: "Desde Booking y Airbnb", s: "Más vitrinas, sin reservas dobles", o: "booking", origen: "Booking", sello: "Sin cruces",
-      x: () => "Con el <b>channel manager</b> (opcional, $50.000 más al mes) conectas Booking, Airbnb y Expedia a tu calendario: sus reservas entran solas y, cuando alguien reserva en una, la noche se cierra en todas. <b>Más vitrinas, más gente que te ve</b>, y abres todas tus fechas sin miedo a cruces." },
-    { k: "noche", ic: "🌙", f: "#FDF0E1", t: "A las 11 de la noche", s: "Flow contesta y cotiza al instante", o: "wa", origen: "WhatsApp · Flow", sello: "Lista para confirmar",
-      x: () => "El que escribe tarde y nadie le contesta, reserva en otro lado. Con el plan Conversa, <b>Flow responde al instante</b> con tu disponibilidad y tus tarifas, y te deja la reserva lista." },
-    { k: "vuelve", ic: "🎁", f: "#E7F6EC", t: "Huéspedes que vuelven", s: "Cupones y tarjetas de regalo", o: "pagina", origen: "Cupón → tu página", sello: "Huésped que vuelve",
-      x: () => "Al que se va le das un <b>cupón para su próxima visita</b>, y vendes <b>tarjetas de regalo</b> para que te regalen a otros. Un huésped contento te trae más." },
-    { k: "ingles", ic: "✈️", f: "#F2ECFB", t: "Turistas extranjeros", s: "Tu página también en inglés", o: "pagina", origen: "Turista · página en inglés", sello: "0 % comisión",
-      x: () => "Tu página y el check-in también salen <b>en inglés</b>: el turista extranjero entiende, reserva y llena sus datos sin traductor." },
+    { ic: "📲", f: "#FCE8EF", t: "Instagram y Facebook", s: "Del perfil a tu web",
+      n: "Te damos una web donde la gente ve qué está libre y reserva.", u: "Pones el enlace en tu perfil y en tus historias.", c: "Desde el día en que compartes el enlace." },
+    { ic: "🔎", f: "#EAF0FD", t: "Google y Maps", s: "Cuando buscan dónde dormir",
+      n: "Dejamos tu web lista para Google y revisamos contigo tu ficha de Maps.", u: "Pones tu web en la ficha y pides reseñas a tus huéspedes.", c: "Suele tardar semanas. El orden lo decide Google." },
+    { ic: "📣", f: "#FFF1E6", t: "Publicidad pagada", s: "Anuncios que llevan a tu web",
+      n: "Tu web queda lista para recibir a esas personas y medir de dónde llegaron.", u: "Defines el presupuesto y manejas los anuncios, solo o con tu agencia.", c: "Mientras la publicidad esté activa." },
+    { ic: "💬", f: "#E7F6EC", t: "Mensajes sin responder", s: "El que escribe y se va",
+      n: "El asistente contesta y cotiza al instante, también de noche.", u: "Mantienes al día tus tarifas y confirmas lo que te pase.", c: "Desde que conectas tu WhatsApp. Va con el plan Conversa." },
+    { ic: "🌍", f: "#EEF2FF", t: "Booking, Airbnb y Expedia", s: "Más vitrinas, un solo calendario",
+      n: "Conectamos tus cuentas para que las reservas entren a un solo calendario.", u: "Mantienes tus cuentas activas. Ellos siguen cobrando su comisión.", c: "Desde que quedan conectadas. Opcional: $50.000 más al mes." },
+    { ic: "🎁", f: "#F2ECFB", t: "Huéspedes que vuelven", s: "Y que te recomiendan",
+      n: "Creas cupones y tarjetas de regalo desde tu panel.", u: "Se los ofreces a cada huésped cuando se va.", c: "Con cada huésped que decide volver." },
   ];
-  let llegadas = [];
+  function abrirCanal(i) {
+    const c = CANALES[i];
+    $$("#canales .acc").forEach((b, k) => { b.classList.toggle("on", k === i); b.setAttribute("aria-pressed", k === i); });
+    $("#camino").innerHTML = `<h3>${c.ic} ${c.t}</h3><dl><dt>Lo que hacemos</dt><dd>${c.n}</dd><dt>Lo que te toca</dt><dd>${c.u}</dd><dt>Cuándo se nota</dt><dd>${c.c}</dd></dl>`;
+  }
   function armarClientes() {
-    $("#canales").innerHTML = CANALES.map((c) => `<button class="acc" data-k="${c.k}"><span class="ic" style="background:${c.f}">${c.ic}</span><span><b>${c.t}</b><small>${c.s}</small></span></button>`).join("");
-    $$("#canales .acc").forEach((b) => (b.onclick = () => llega(b.dataset.k)));
-    llegadas = [];
-    pintarFeed();
-    $("#explica").innerHTML = "Toca por dónde te puede llegar un huésped que hoy <b>se te está yendo</b>.";
+    $("#canales").innerHTML = CANALES.map((c, i) => `<button class="acc" data-i="${i}"><span class="ic" style="background:${c.f}">${c.ic}</span><span><b>${c.t}</b><small>${c.s}</small></span></button>`).join("");
+    $$("#canales .acc").forEach((b) => (b.onclick = () => abrirCanal(+b.dataset.i)));
+    abrirCanal(0);
   }
-  function llega(k) {
-    const c = CANALES.find((x) => x.k === k), uns = nombresUnidades();
-    $("#explica").innerHTML = c.x();
-    $(`#canales .acc[data-k="${k}"]`).classList.add("on");
-    llegadas.unshift({ c, u: uns[llegadas.length % uns.length], n: 2 + (llegadas.length % 3) });
-    pintarFeed();
-  }
-  function pintarFeed() {
-    const ul = $("#feed");
-    ul.innerHTML = llegadas.length
-      ? llegadas.map((l) => `<li><i style="background:${color[l.c.o]}"></i><span><b>${esc(l.u)} · ${l.n} noches</b><small>${l.c.origen}</small></span><span class="pill" style="background:#E7F6EC;color:var(--li-t)">${l.c.sello}</span></li>`).join("")
-      : `<li class="vacio" style="animation:none;border:none;padding:0;display:block"><div class="vacio">Aquí van cayendo las reservas<br>que hoy no te llegan.</div></li>`;
-    $("#fNum").textContent = llegadas.length;
-  }
-  $("#fReset").onclick = () => { $$("#canales .acc").forEach((b) => b.classList.remove("on")); llegadas = []; pintarFeed(); $("#explica").innerHTML = "Toca por dónde te puede llegar un huésped que hoy <b>se te está yendo</b>."; };
 
   // ---------- Google (solo lo que ya hace el Centro web; Hotel Center todavía no) ----------
   const tipoAloj = () => { const a = normal(datos.aloj); return ["glamping", "hostal", "finca", "hotel", "cabana"].find((t) => a.includes(t)) || "alojamiento"; };
@@ -1536,12 +1650,12 @@
 
   // ---------- 6 · Flow ----------
   const CHAT = [
-    ["h", "11:42 p. m.", "Hola, ¿tienen disponibilidad para 2 personas del 12 al 14 de diciembre?"],
-    ["f", "11:42 p. m.", () => `¡Hola! 🌿 Sí, en ${datos.aloj || "nuestro alojamiento"} tenemos libre para esas fechas:\n• Habitación doble: $240.000 la noche\n• Suite con balcón: $360.000 la noche\n¿Cuál te gustaría?`],
+    ["h", "11:42 p. m.", "Hola, ¿tienen disponibilidad para 2 personas este fin de semana?"],
+    ["f", "11:42 p. m.", "¡Hola! 🌿 Sí, del viernes al domingo tenemos libre:\n• Habitación doble: $240.000 la noche\n• Suite con balcón: $360.000 la noche\n¿Cuál te gustaría?"],
     ["h", "11:43 p. m.", "La suite. ¿Incluye desayuno?"],
-    ["f", "11:43 p. m.", "Sí, incluye desayuno para 2 ☕ Serían 2 noches por $720.000. ¿Te la reservo? Solo necesito tu nombre completo."],
-    ["h", "11:44 p. m.", "Sí, a nombre de Laura Gómez."],
-    ["f", "11:44 p. m.", "¡Listo, Laura! ✅ Le dejé tu reserva al equipo: mañana a primera hora te la confirman y te envían los datos para el pago."],
+    ["f", "11:43 p. m.", "Sí, para 2 personas ☕ Las 2 noches quedan en $720.000. ¿A nombre de quién la dejo?"],
+    ["h", "11:44 p. m.", "Laura. ¿Pueden decorar para un aniversario?"],
+    ["f", "11:44 p. m.", "¡Qué lindo plan, Laura! 🎉 Eso lo confirma una persona del equipo. Ya le dejé tu solicitud para que te escriba."],
   ];
   let corriendo = false;
   async function verFlow() {
@@ -1561,6 +1675,7 @@
     corriendo = false;
   }
   $("#bFlow").onclick = verFlow;
+  let flowVisto = false; // la conversación arranca sola la primera vez que se abre la diapositiva
 
   // ---------- 7 · Precios ----------
   const PLANES = [
@@ -1607,12 +1722,12 @@
     h += `<p class="l">≈ <b style="color:#fff">${peso(mensual / 30)} al día</b> · cero comisión por reserva.</p>`;
     if (pago === "sem") h += `<p class="l">En 6 meses pagas ${peso(mensual * 6)} en total · ahorras ${peso(ahorro * 6)}.</p>`;
     if (pago === "anual") h += `<p class="l">En el año pagas ${peso((desc * 10 + fija * 12) * multi)} en total (pagas 10 meses, usas 12) · ahorras ${peso(ahorro * 12)}.</p>`;
-    if (modo === "conversa") h += `<p class="l">Incluye 500 conversaciones al mes con Flow y su configuración gratis. Conversación adicional: $400.${pago !== "mes" ? " Las conversaciones ($200.000) se pagan siempre mes a mes." : ""}</p>`;
+    if (modo === "conversa") h += `<p class="l">Incluye 500 conversaciones al mes con el asistente y su configuración gratis. Conversación adicional: $400.${pago !== "mes" ? " Las conversaciones ($200.000) se pagan siempre mes a mes." : ""}</p>`;
     if (cm) h += `<p class="l">Channel manager: ${peso(PRECIO_CM)} al mes${props > 1 ? " por propiedad" : ""}, siempre mes a mes. Conecta Booking, Airbnb y Expedia a tu calendario: las reservas entran solas y no hay dobles reservas. Las plataformas siguen cobrando su comisión.</p>`;
     if (props > 1) h += `<p class="l">Desde la 2.ª propiedad, 15 % menos en cada una (calculado con propiedades del mismo tamaño).</p>`;
     if (caldas && modo === "panel") h += `<div class="regalo">🎁 En Caldas: los primeros 6 meses del plan Panel son gratis. Son 30 cupos y los verificamos contigo.</div>`;
     else if (caldas) h += `<div class="regalo">🎁 En Caldas tienes 6 meses gratis del plan Panel (Conversa no entra en la oferta).</div>`;
-    else h += `<div class="regalo">🎁 Empiezas con 15 días gratis, sin tarjeta${modo === "conversa" ? " (la prueba trae todo menos Flow)" : ""}.</div>`;
+    else h += `<div class="regalo">🎁 Empiezas con 15 días gratis, sin tarjeta${modo === "conversa" ? " y pruebas el asistente con 50 conversaciones" : ""}.</div>`;
     const porNoche = +$("#kNoc").value, vacias = +$("#kVac").value;
     if (kModo === "vacias" && porNoche > 0) {
       const n = Math.max(1, Math.ceil(mensual / porNoche));
@@ -1694,6 +1809,101 @@
   const n0 = parseInt(hNum, 10);
   ir(n0 >= 1 && n0 <= dias.length ? n0 - 1 : 0, esPresentador);
   if (esPresentador && canal) canal.postMessage({ t: "hola" });
+})();
+</script>
+<script>
+/* ===== Capa visual 3D y dudas frecuentes (v3) ===== */
+(() => {
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const quieto = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  // --- fondo oscuro o claro según la diapositiva ---
+  const barra = $("#barra");
+  const modo = () => document.body.classList.toggle("modo-oscuro", barra.classList.contains("oscura"));
+  new MutationObserver(modo).observe(barra, { attributes: true, attributeFilter: ["class"] }); modo();
+
+  // --- malla 3D que ondula detrás de todo ---
+  const cv = $("#fondo3d"), cx = cv.getContext("2d");
+  let W = 0, H = 0, dpr = 1, mx = 0, my = 0, tmx = 0, tmy = 0;
+  const tam = () => { dpr = Math.min(devicePixelRatio || 1, 2); W = innerWidth; H = innerHeight; cv.width = W * dpr; cv.height = H * dpr; cx.setTransform(dpr, 0, 0, dpr, 0, 0); };
+  addEventListener("resize", tam); tam();
+  addEventListener("pointermove", (e) => { tmx = e.clientX / W - .5; tmy = e.clientY / H - .5; }, { passive: true });
+  const COLS = 54, FILAS = 26;
+  function pinta(t) {
+    mx += (tmx - mx) * .05; my += (tmy - my) * .05;
+    cx.clearRect(0, 0, W, H);
+    const oscuro = document.body.classList.contains("modo-oscuro");
+    const f = Math.min(W, H) * .9, horizonte = H * (.52 + my * .06), cxm = W / 2 - mx * 60;
+    for (let r = 0; r < FILAS; r++) {
+      const z = 1.2 + r * .32;
+      let ant = null;
+      for (let c = 0; c < COLS; c++) {
+        const x = (c / (COLS - 1) - .5) * 9;
+        const y = Math.sin(x * .9 + t * .00045 + r * .35) * .18 + Math.cos(z * 1.3 - t * .0003) * .14 - 1.25;
+        const sx = cxm + (x / z) * f, sy = horizonte - (y / z) * f;
+        const a = Math.max(0, 1 - r / FILAS) * (oscuro ? .55 : .22);
+        if (sx < -20 || sx > W + 20) { ant = null; continue; }
+        cx.fillStyle = oscuro ? `rgba(242,221,191,${a})` : `rgba(27,73,101,${a})`;
+        const rad = Math.max(.5, 2.2 / z);
+        cx.beginPath(); cx.arc(sx, sy, rad, 0, 6.283); cx.fill();
+        if (ant) { cx.strokeStyle = oscuro ? `rgba(95,168,211,${a * .35})` : `rgba(27,73,101,${a * .25})`; cx.lineWidth = .6; cx.beginPath(); cx.moveTo(ant[0], ant[1]); cx.lineTo(sx, sy); cx.stroke(); }
+        ant = [sx, sy];
+      }
+    }
+    if (!quieto && !document.hidden) requestAnimationFrame(pinta);
+  }
+  requestAnimationFrame(pinta);
+  document.addEventListener("visibilitychange", () => { if (!document.hidden && !quieto) requestAnimationFrame(pinta); });
+
+  // --- inclinación 3D al pasar el mouse ---
+  const SEL = ".marco-real,.flota,.captura,.qr,.wa,.serp,.plan,.camino,.cifra,.hito,.carta,.ventana:not(.navegador)";
+  let el = null, pulsado = false;
+  addEventListener("pointerdown", () => { pulsado = true; if (el) suelta(); }, { passive: true });
+  addEventListener("pointerup", () => { pulsado = false; }, { passive: true });
+  function prepara(n) {
+    if (n.dataset.tilt) return;
+    n.dataset.tilt = "1"; n.classList.add("tilt");
+    if (getComputedStyle(n).position === "static") n.style.position = "relative";
+    const b = document.createElement("span"); b.className = "brillo"; n.appendChild(b);
+    const p = n.parentElement; if (p && getComputedStyle(p).perspective === "none") p.style.perspective = "1300px";
+  }
+  function suelta() { if (!el) return; el.classList.remove("moviendo"); el.style.rotate = ""; el = null; }
+  if (!quieto && matchMedia("(hover: hover)").matches) addEventListener("pointermove", (e) => {
+    if (pulsado || $("#foco").classList.contains("on")) return;
+    const n = e.target.closest && e.target.closest(SEL);
+    if (n !== el) suelta();
+    if (!n || !n.closest(".dia.activa")) return;
+    prepara(n); el = n; n.classList.add("moviendo");
+    const r = n.getBoundingClientRect(), px = (e.clientX - r.left) / r.width - .5, py = (e.clientY - r.top) / r.height - .5;
+    const max = r.width > 500 ? 4 : 8, ang = Math.hypot(px, py) * 2 * max;
+    if (ang > .1) n.style.rotate = `${(-py).toFixed(3)} ${px.toFixed(3)} 0 ${ang.toFixed(2)}deg`;
+    n.style.setProperty("--gx", (px + .5) * 100 + "%"); n.style.setProperty("--gy", (py + .5) * 100 + "%");
+  }, { passive: true });
+
+  // --- webs reales: el marco gira al cambiar de web ---
+  const rImg = $("#rImg");
+  if (rImg) new MutationObserver(() => { const m = rImg.closest(".marco-real"); if (!m.closest(".dia.activa")) return; m.classList.remove("gira"); void m.offsetWidth; m.classList.add("gira"); }).observe(rImg, { attributes: true, attributeFilter: ["src"] });
+
+  // --- lo que más nos preguntan ---
+  const DUDAS = [
+    ["💳", "Precio", "¿Hay permanencia?", "<b>No en el plan mensual.</b> Cancelas cuando quieras y puedes pasar de Panel a Conversa en cualquier momento. Semestral y anual son pagos por adelantado con descuento."],
+    ["⏳", "Prueba", "¿Qué pasa el día 16?", "Te avisamos los días <b>10 y 14</b>. Si no eliges plan, tu cuenta queda solo para consulta y la web deja de recibir reservas. <b>Nada se cobra sin tu tarjeta.</b>"],
+    ["🤖", "Asistente", "¿El asistente inventa respuestas?", "Responde <b>solo con tu información</b>: tarifas, disponibilidad, horarios y políticas. Lo probamos juntos antes de conectarlo y lo que no sabe <b>te lo pasa</b>. Puedes tomar el chat cuando quieras."],
+    ["💬", "Asistente", "¿Qué son las 500 conversaciones?", "Conversa incluye <b>500 al mes</b>; cada una adicional cuesta <b>$400</b>. No se acumulan. Lo que cobra Meta por los mensajes que tú inicias va aparte, directo a Meta."],
+    ["🏦", "Pagos", "¿Cómo me pagan los huéspedes?", "Por <b>transferencia, Nequi o en el alojamiento</b>. El dinero llega <b>directo a ti</b>: nosotros no lo tocamos. El anticipo y la política de cancelación los defines tú."],
+    ["🔄", "Plataformas", "¿Tengo que dejar Booking o Airbnb?", "<b>No.</b> Con el channel manager (+$50.000 al mes) se conectan a tu mismo calendario: lo que se reserva en una se cierra en todas y <b>se acaban las reservas dobles</b>. Ellas siguen cobrando su comisión."],
+    ["🌐", "Tu web", "¿Puedo usar mi propio dominio?", "<b>Sí.</b> Tu web puede quedar en tu dominio (por ejemplo, www.tuhotel.com) o en uno gratis: tuhotel.desarrollandoando.com. Queda lista para Google desde el primer día."],
+    ["🏠", "Precio", "¿Cobran por cama o por reserva?", "<b>Ni lo uno ni lo otro.</b> Pagas una cuota fija según tus unidades (habitaciones, cabañas o carpas) y <b>0 % de comisión</b> por reserva, venga de donde venga."],
+    ["📋", "Ley", "¿Necesito RNT?", "<b>Sí</b>, la ley lo pide para ofrecer alojamiento. Lo registras en el panel y te avisamos antes de que venza. Los reportes TRA y SIRE salen del check-in; nunca te pedimos la clave del SIRE."],
+    ["🧾", "Ley", "¿Hace factura electrónica?", "<b>Todavía no.</b> Está en camino. Por ahora sigues facturando con tu sistema actual; preferimos decírtelo de frente."],
+  ];
+  const caja = $("#faq3d");
+  if (caja) {
+    caja.innerHTML = DUDAS.map(([i, c, q, a], k) => `<button class="carta" style="--k:${k}" aria-label="${q}"><span class="gira"><span class="cara frente"><i>${i}</i><span><small>${c}</small><b>${q}</b></span></span><span class="cara reves"><span>${a}</span></span></span></button>`).join("");
+    caja.addEventListener("click", (e) => { const c = e.target.closest(".carta"); if (c) c.classList.toggle("vuelta"); });
+    const b = $("#bVoltear");
+    b.onclick = () => { const todas = $$(".carta", caja), alguna = todas.some((c) => !c.classList.contains("vuelta")); todas.forEach((c) => c.classList.toggle("vuelta", alguna)); b.textContent = alguna ? "Volver todas" : "Voltear todas"; };
+  }
 })();
 </script>
 </body>
