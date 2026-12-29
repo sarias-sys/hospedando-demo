@@ -667,6 +667,12 @@
   .foco{position:fixed;inset:0;z-index:90;background:rgba(10,24,34,.86);display:grid;place-items:center;padding:4vh 4vw;opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s;cursor:zoom-out}
   .foco.on{opacity:1;visibility:visible}
   .foco img{max-width:100%;max-height:92vh;border-radius:14px;box-shadow:0 40px 90px -20px rgba(0,0,0,.7)}
+  .foco video{display:none;width:min(100%,1600px);max-height:88vh;border-radius:14px;box-shadow:0 40px 90px -20px rgba(0,0,0,.7);background:#000;cursor:auto}
+  .foco.video img{display:none}
+  .foco.video video{display:block}
+  .captura.vid{cursor:pointer}
+  .captura .play{position:relative;flex:none}
+  .captura .play::after{content:"▶";position:absolute;inset:0;display:grid;place-items:center;color:#fff;font-size:22px;text-shadow:0 2px 10px rgba(0,0,0,.5);background:rgba(15,27,45,.25);border-radius:10px}
   .foco button{position:absolute;top:18px;right:22px;width:40px;height:40px;border-radius:20px;border:none;background:#fff;font-size:18px;cursor:pointer}
   @media (max-width:900px){.comis,.galeria{grid-template-columns:1fr}.cifra{grid-template-columns:110px 1fr}.vitrina.real .flota{display:none}}
 
@@ -940,7 +946,7 @@
   </section>
 
   <!-- 7 · CALENDARIO -->
-  <section class="dia" data-cap="Tu panel" data-tit="Calendario y panel real" data-nota="<b>1 min 30 s.</b> Señala los colores por origen. Toca «Llega una reserva de tu página» y luego «Intentar una reserva cruzada»: ese <b>«no se puede»</b> es lo que más tranquiliza. Remata: «nunca más dos huéspedes para la misma cama». Si vende en Booking o Airbnb, señala la tarjeta del <b>channel manager</b>: «es el puente entre este calendario y tus plataformas; cuesta $50.000 más al mes y se acaban las dobles reservas». Las OTAs siguen cobrando su comisión.">
+  <section class="dia" data-cap="Tu panel" data-tit="Calendario y panel real" data-nota="<b>1 min 30 s.</b> Señala los colores por origen. Toca «Llega una reserva de tu página» y luego «Intentar una reserva cruzada»: ese <b>«no se puede»</b> es lo que más tranquiliza. Remata: «nunca más dos huéspedes para la misma cama». Si vende en Booking o Airbnb, señala la tarjeta del <b>channel manager</b>: «es el puente entre este calendario y tus plataformas; cuesta $50.000 más al mes y se acaban las dobles reservas». Las OTAs siguen cobrando su comisión.<br><br><b>Video del panel real (47 s):</b> toca «Recorrido por el panel real» y ve narrando cada parte; se puede pausar. Es el panel de Zielo con los nombres de huéspedes cambiados: dilo así si preguntan.">
     <div class="rotulo e e1">Reservas y calendario</div>
     <h2 class="e e2">Todo <span class="acento" data-v="aloj">tu alojamiento</span> en un solo calendario</h2>
     <div class="dos">
@@ -960,7 +966,7 @@
         <button class="acc" id="cChoque"><span class="ic" style="background:#FBE9E5">⚠️</span><span><b>Intentar una reserva cruzada</b><small>Misma habitación, mismas noches</small></span></button>
         <button class="acc" id="cMover"><span class="ic" style="background:#EAF0FD">↔️</span><span><b>Cambiar de habitación</b><small>En el sistema se arrastra; aquí, con un toque</small></span></button>
         <div class="aviso" id="cAviso"></div>
-        <button class="captura" data-foto="assets/reales/panel-hoy.jpg"><img src="assets/reales/panel-hoy.jpg" alt=""><span><b>📸 Así se ve el panel real</b>Recepción del día: llegadas, salidas, saldos y pendientes.</span></button>
+        <button class="captura vid" data-video="assets/reales/panel-recorrido.mp4"><span class="play"><img src="assets/reales/panel-recorrido.jpg" alt=""></span><span><b>▶ Recorrido por el panel real · 47 s</b>Calendario, reservas, limpieza, precios, tu página, Google y pagos. Panel de Zielo; los nombres de huéspedes son de ejemplo.</span></button>
         <div class="acc" style="cursor:default;align-items:flex-start"><span class="ic" style="background:#FFF4E5">🔄</span><span><b>¿Vendes en Booking o Airbnb? Channel manager</b><small>Opcional, +$50.000 al mes. Conecta tus plataformas a este calendario: sus reservas entran solas y, cuando alguien reserva en una, la noche se cierra al instante en todas (y en tu web). Precios y cupos se cambian aquí una sola vez.</small></span></div>
       </div>
     </div>
@@ -1158,7 +1164,7 @@
   </div>
 </div>
 
-<div class="foco" id="foco" role="dialog" aria-label="Imagen en grande"><img alt=""><button aria-label="Cerrar">✕</button></div>
+<div class="foco" id="foco" role="dialog" aria-label="Imagen o video en grande"><img alt=""><video controls playsinline preload="none"></video><button aria-label="Cerrar">✕</button></div>
 <div class="velo-web" id="veloWeb"></div>
 <canvas class="confeti" id="confeti"></canvas>
 
@@ -1771,11 +1777,15 @@
   REALES.forEach((r) => { const im = new Image(); im.src = "assets/reales/" + r.f; });
 
   // ---------- Fotos en grande ----------
-  function abrirFoto(src) { $("#foco img").src = src; $("#foco").classList.add("on"); }
-  function cerrarFoto() { $("#foco").classList.remove("on"); }
+  function abrirFoto(src) { $("#foco").classList.remove("video"); $("#foco img").src = src; $("#foco").classList.add("on"); }
+  function abrirVideo(src) { const v = $("#foco video"); if (v.getAttribute("src") !== src) v.src = src; v.currentTime = 0; $("#foco").classList.add("video", "on"); v.play().catch(() => {}); }
+  function cerrarFoto() { const v = $("#foco video"); v.pause(); $("#foco").classList.remove("on"); }
   document.addEventListener("click", (e) => {
     const t = e.target.closest("[data-foto]");
     if (t) { abrirFoto(t.dataset.foto || t.getAttribute("src")); return; }
+    const tv = e.target.closest("[data-video]");
+    if (tv) { abrirVideo(tv.dataset.video); return; }
+    if (e.target.closest("#foco video")) return;
     if (e.target.closest("#foco")) cerrarFoto();
   });
 
