@@ -564,8 +564,8 @@
   .fin{display:flex;gap:10px;justify-content:flex-end;margin-top:16px;flex-wrap:wrap}
 
   body.presentador{overflow:auto;background:var(--noche);color:#fff}
-  body.presentador .escena,body.presentador .pie,body.presentador .barra,body.presentador .progreso{display:none}
-  .panel-p{display:none;padding:28px;max-width:1100px;margin:0 auto}
+  body.presentador .escena,body.presentador .pie,body.presentador .barra,body.presentador .progreso,body.presentador .fondo3d,body.presentador .capa-oscura{display:none}
+  .panel-p{display:none;position:relative;z-index:2;padding:28px;max-width:1100px;margin:0 auto}
   body.presentador .panel-p{display:block}
   .panel-p .cab{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
   .panel-p .reloj-g{font-size:64px;font-weight:800;letter-spacing:-2px;font-variant-numeric:tabular-nums}
@@ -576,6 +576,10 @@
   .panel-p .ahora{font-size:28px;font-weight:800;letter-spacing:-.6px}
   .panel-p .nota{font-size:18px;line-height:1.6;color:#dbe7ee;margin-top:12px}
   .panel-p .nota b{color:var(--crema)}
+  .panel-p .guion{font-size:22px;line-height:1.55;color:#fff}
+  .panel-p .guion b{color:var(--crema)}
+  .panel-p .guion i{font-style:normal;font-size:15px;color:#9fb6c4;margin-left:6px}
+  .panel-p .nota{font-size:15px}
   .panel-p .ctl{display:flex;gap:12px;margin-top:20px}
   .panel-p .ctl button{flex:1;padding:18px;border-radius:16px;border:none;font-weight:800;font-size:18px;background:#fff;color:var(--noche)}
   .panel-p .ctl button.ir{background:var(--terra);color:#fff}
@@ -793,7 +797,7 @@
 <main class="escena" id="escena">
 
   <!-- 1 · APERTURA -->
-  <section class="dia oscuro apertura" data-cap="Bienvenida" data-tit="Apertura" data-nota="<b>30 s.</b> Saluda, pregunta cuántas unidades tiene y sigue con: <b>«¿cuánto le pagas hoy a Booking o Airbnb en comisiones?»</b>. Anota la respuesta: la usas en la siguiente. Remata: «hoy te muestro cómo hacer que Google, Maps e Instagram lleven a tu propia web y que esa plata se quede contigo». La web de la derecha es real: Zielo, un glamping de Belalcázar.">
+  <section class="dia oscuro apertura" data-cap="Bienvenida" data-tit="Apertura" data-guion="«Hola, qué gusto saludarte. Gracias por el espacio. Antes de empezar, cuéntame: <b>¿cuántas habitaciones, cabañas o carpas tienes?</b>»<i>[escucha]</i><br><br>«¿Y hoy, más o menos, <b>cuánto le pagas a Booking o Airbnb en comisiones</b>?»<i>[anota la cifra: la usas en la siguiente]</i><br><br>«Perfecto. En estos minutos te voy a mostrar cómo hacer que Google, Maps e Instagram lleven a <b>tu propia web</b>, para que la reserva te llegue directo y esa plata se quede contigo. Lo que ves a la derecha es una web real: Zielo, un glamping de Belalcázar.»" data-nota="<b>30 s.</b> Saluda, pregunta cuántas unidades tiene y sigue con: <b>«¿cuánto le pagas hoy a Booking o Airbnb en comisiones?»</b>. Anota la respuesta: la usas en la siguiente. Remata: «hoy te muestro cómo hacer que Google, Maps e Instagram lleven a tu propia web y que esa plata se quede contigo». La web de la derecha es real: Zielo, un glamping de Belalcázar.">
     <div class="rejilla">
       <div>
         <div class="rotulo e e1">Te damos la bienvenida</div>
@@ -823,7 +827,7 @@
   </section>
 
   <!-- 2 · COMISIONES -->
-  <section class="dia oscuro fotofondo" style="--foto:url(assets/reales/web-sarita.jpg)" data-cap="Lo que pagas hoy" data-tit="Comisiones e impuesto" data-nota="<b>1 min.</b> Pon en la calculadora SUS números: reservas por plataforma al mes, valor promedio y comisión. Deja que lea la cifra del año. Sobre el impuesto, dilo tal cual: <b>«está aprobado en primer debate, todavía no es ley»</b>; si pasa, desde 2027 el huésped pagaría 16 % más por reservar en esas plataformas. No asustes: la idea es que la reserva directa sea la opción más barata para el huésped y la más rentable para él.">
+  <section class="dia oscuro fotofondo" style="--foto:url(assets/reales/web-sarita.jpg)" data-cap="Lo que pagas hoy" data-tit="Comisiones e impuesto" data-guion="«Mira esto. Cada reserva que te llega por una plataforma se lleva <b>entre un 15 y un 20 %</b> de lo que cobras.»<i>[pon SUS números en la calculadora]</i><br><br>«Con tus números, esto es lo que se te va.»<i>[silencio: deja que lo lea]</i><br><br>«Y viene algo más: el Congreso aprobó <b>en primer debate</b> un impuesto del 16 % a las reservas por plataformas. Todavía no es ley; si pasa, desde 2027 lo pagaría el huésped. Por eso la reserva directa se vuelve la opción más barata para tu huésped y la más rentable para ti: <b>en tu web la comisión es 0 %</b>.»<br><br><i>[si casi no vende por plataformas: pestaña «Noches vacías»]</i> «¿Cuántas noches se te quedan vacías en un mes normal?»" data-nota="<b>1 min.</b> Pon en la calculadora SUS números: reservas por plataforma al mes, valor promedio y comisión. Deja que lea la cifra del año. Sobre el impuesto, dilo tal cual: <b>«está aprobado en primer debate, todavía no es ley»</b>; si pasa, desde 2027 el huésped pagaría 16 % más por reservar en esas plataformas. No asustes: la idea es que la reserva directa sea la opción más barata para el huésped y la más rentable para él.">
     <div class="rotulo e e1">Lo que te cuestan las plataformas</div>
     <h2 class="e e2">Cada reserva por Booking o Airbnb <span class="acento">se lleva una tajada</span></h2>
     <div class="comis">
@@ -853,7 +857,7 @@
   </section>
 
   <!-- 3 · WEBS REALES -->
-  <section class="dia" data-cap="Tu web propia" data-tit="Webs reales" data-nota="<b>1 min 30 s.</b> Empieza por León Dormido: <b>«es nuestro pionero, el primero que trabajó con nosotros»</b>. Luego di «estos son los últimos que se han vinculado», no que son todos. Toca el que más se parezca a su alojamiento (finca, glamping, hostal, playa) y ábrela con <b>«Abrir la web»</b> si hay tiempo: que vea el buscador de fechas y el botón de WhatsApp. Remata: «la tuya queda igual, con tus fotos, tu nombre y tus precios, y se configura en una tarde».">
+  <section class="dia" data-cap="Tu web propia" data-tit="Webs reales" data-guion="«Estas son webs reales hechas con HospedAndo. Empiezo por <b>León Dormido, nuestro pionero</b>, el primero que trabajó con nosotros.»<br><br>«Y estos son <b>los últimos que se han vinculado</b>.»<i>[toca el que más se parezca a su alojamiento y, si hay tiempo, «Abrir la web»]</i><br><br>«Fíjate: el huésped elige fechas, ve qué está libre y reserva ahí mismo. Paga por transferencia, Nequi o en el alojamiento, y tiene el botón de WhatsApp y la versión en inglés.»<br><br>«<b>La tuya queda igual</b>, con tus fotos, tu nombre y tus precios, y la dejamos lista en una tarde.»" data-nota="<b>1 min 30 s.</b> Empieza por León Dormido: <b>«es nuestro pionero, el primero que trabajó con nosotros»</b>. Luego di «estos son los últimos que se han vinculado», no que son todos. Toca el que más se parezca a su alojamiento (finca, glamping, hostal, playa) y ábrela con <b>«Abrir la web»</b> si hay tiempo: que vea el buscador de fechas y el botón de WhatsApp. Remata: «la tuya queda igual, con tus fotos, tu nombre y tus precios, y se configura en una tarde».">
     <div class="rotulo e e1">Tu web propia con motor de reservas</div>
     <h2 class="e e2">Nuestro pionero y <span class="acento">los últimos que se han vinculado</span></h2>
     <div class="galeria">
@@ -876,7 +880,7 @@
   </section>
 
   <!-- MÁS HUÉSPEDES -->
-  <section class="dia" data-cap="Más huéspedes" data-tit="¿Cómo te llegan más huéspedes?" data-nota="<b>1 min 30 s.</b> Pregunta primero: <b>«¿por dónde te llegan hoy las reservas?»</b>. Abre solo dos o tres caminos: el que ya usa y los que le faltan. En cada uno lee qué hacemos nosotros, qué le toca y cuándo se nota.<br><br>Si pregunta <b>«¿me lo garantizan?»</b>: «Un número de reservas no te lo puede garantizar nadie. Lo que sí hacemos es dejarte la web lista, acompañarte y mostrarte cómo va». No prometas duplicar ni triplicar.">
+  <section class="dia" data-cap="Más huéspedes" data-tit="¿Cómo te llegan más huéspedes?" data-guion="«Ahora, la pregunta que todos nos hacen: ¿cómo me llegan más huéspedes? Primero cuéntame: <b>¿por dónde te llegan hoy las reservas?</b>»<i>[escucha; abre el camino que ya usa y uno o dos que le falten]</i><br><br>«En cada camino ves qué hacemos nosotros, qué te toca a ti y cuándo se empieza a notar.»<br><br>«León Dormido, en Manizales, recibe <b>miles de solicitudes</b> de reserva y cotización al mes. No es una promesa para todos: nadie puede garantizarte un número de reservas. Lo que sí hacemos es dejarte la web lista, acompañarte y mostrarte cómo te encuentran.»" data-nota="<b>1 min 30 s.</b> Pregunta primero: <b>«¿por dónde te llegan hoy las reservas?»</b>. Abre solo dos o tres caminos: el que ya usa y los que le faltan. En cada uno lee qué hacemos nosotros, qué le toca y cuándo se nota.<br><br>Si pregunta <b>«¿me lo garantizan?»</b>: «Un número de reservas no te lo puede garantizar nadie. Lo que sí hacemos es dejarte la web lista, acompañarte y mostrarte cómo va». No prometas duplicar ni triplicar.">
     <div class="rotulo e e1">La pregunta que todos nos hacen</div>
     <h2 class="e e2">¿Cómo te llegan <span class="acento">más huéspedes</span>?</h2>
     <div class="clientes">
@@ -892,7 +896,7 @@
   </section>
 
   <!-- 4 · GOOGLE -->
-  <section class="dia" data-cap="Google y Maps" data-tit="Google y Maps llevan a tu web" data-nota="<b>1 min 30 s.</b> Pregunta: «¿qué pasa hoy cuando alguien toca Sitio web en tu ficha de Google?» (muchos llevan a Facebook o a Booking). Toca los pasos en orden: cada uno se ilumina en el resultado. Remata: <b>«te acompañamos a dejar tu ficha con las mejores prácticas y a que todo lleve a tu web»</b>. Sé honesto: Google tarda semanas y nadie garantiza el primer lugar. La captura de abajo es el panel real.">
+  <section class="dia" data-cap="Google y Maps" data-tit="Google y Maps llevan a tu web" data-guion="«Pregunta: hoy, cuando alguien encuentra tu alojamiento en Google y toca <b>«Sitio web»</b>, ¿a dónde lo lleva?»<i>[escucha: muchos llevan a Facebook o a Booking]</i><br><br>«La idea es que <b>cada búsqueda termine en tu web</b>.»<i>[toca los pasos en orden]</i><br><br>«Te acompañamos a dejar tu ficha de Google Maps y tu perfil de empresa con las mejores prácticas. Y en el panel ves cada página con un puntaje y qué corregir para salir mejor.»<br><br>«Te soy honesto: Google tarda unas semanas y <b>nadie puede garantizar el primer lugar</b>. Lo que sí hacemos es dejar todo bien hecho.»" data-nota="<b>1 min 30 s.</b> Pregunta: «¿qué pasa hoy cuando alguien toca Sitio web en tu ficha de Google?» (muchos llevan a Facebook o a Booking). Toca los pasos en orden: cada uno se ilumina en el resultado. Remata: <b>«te acompañamos a dejar tu ficha con las mejores prácticas y a que todo lleve a tu web»</b>. Sé honesto: Google tarda semanas y nadie garantiza el primer lugar. La captura de abajo es el panel real.">
     <div class="rotulo e e1">Google y Google Maps · te acompañamos</div>
     <h2 class="e e2">Que Google y Maps <span class="acento">lleven a tu web</span>, no a las plataformas</h2>
     <div class="seo">
@@ -923,7 +927,7 @@
   </section>
 
   <!-- ASISTENTE (FLOW) -->
-  <section class="dia oscuro" data-cap="Tu asistente" data-tit="Asistente de WhatsApp" data-nota="<b>1 min 30 s.</b> Pregunta: <b>«¿quién contesta cuando te escriben a las 11 de la noche?»</b>. La conversación corre sola; guarda silencio unos segundos. Señala el final: lo que no sabe, te lo pasa.<br><br><b>Si le da desconfianza:</b> «responde con tu información y lo probamos juntos antes de conectarlo». No digas que nunca se equivoca.<br><b>Si le preocupa su equipo:</b> «quita lo repetitivo; las personas siguen atendiendo».<br><br>Se llama Flow y viene en el plan Conversa. La conversación y las tarifas son de ejemplo.">
+  <section class="dia oscuro" data-cap="Tu asistente" data-tit="Asistente de WhatsApp" data-guion="«Pregunta: <b>¿quién te contesta cuando te escriben a las 11 de la noche?</b>»<i>[toca «Ver la conversación» y guarda silencio unos segundos]</i><br><br>«Este es el asistente. Responde por WhatsApp, Instagram y Facebook, al instante y a varias personas a la vez, <b>con tu información</b>: tus tarifas, tu disponibilidad, tus horarios y tus políticas.»<i>[señala el final de la conversación]</i><br><br>«Y lo que necesita una persona, te lo pasa. <b>Tú sigues al mando</b>: ves las conversaciones y las puedes tomar.»<br><br>«Viene en el plan Conversa, con 500 conversaciones al mes, y lo pruebas gratis 15 días o 50 conversaciones. Si prefieres responder tú, con el plan Panel te dejamos los mensajes listos.»" data-nota="<b>1 min 30 s.</b> Pregunta: <b>«¿quién contesta cuando te escriben a las 11 de la noche?»</b>. La conversación corre sola; guarda silencio unos segundos. Señala el final: lo que no sabe, te lo pasa.<br><br><b>Si le da desconfianza:</b> «responde con tu información y lo probamos juntos antes de conectarlo». No digas que nunca se equivoca.<br><b>Si le preocupa su equipo:</b> «quita lo repetitivo; las personas siguen atendiendo».<br><br>Se llama Flow y viene en el plan Conversa. La conversación y las tarifas son de ejemplo.">
     <div class="asistente">
       <div class="e e3">
         <div class="wa"><div class="cab"><i>H</i><div><b data-v="aloj">Tu alojamiento</b><small>Asistente · responde al instante</small></div></div>
@@ -946,7 +950,7 @@
   </section>
 
   <!-- 7 · CALENDARIO -->
-  <section class="dia" data-cap="Tu panel" data-tit="Calendario y panel real" data-nota="<b>1 min 30 s.</b> Señala los colores por origen. Toca «Llega una reserva de tu página» y luego «Intentar una reserva cruzada»: ese <b>«no se puede»</b> es lo que más tranquiliza. Remata: «nunca más dos huéspedes para la misma cama». Si vende en Booking o Airbnb, señala la tarjeta del <b>channel manager</b>: «es el puente entre este calendario y tus plataformas; cuesta $50.000 más al mes y se acaban las dobles reservas». Las OTAs siguen cobrando su comisión.<br><br><b>Video del panel real (47 s):</b> toca «Recorrido por el panel real» y ve narrando cada parte; se puede pausar. Es el panel de Zielo con los nombres de huéspedes cambiados: dilo así si preguntan.">
+  <section class="dia" data-cap="Tu panel" data-tit="Calendario y panel real" data-guion="«Este es tu calendario. Cada color dice de dónde llegó la reserva: tu página, Booking, Airbnb o WhatsApp.»<i>[toca «Llega una reserva de tu página»]</i><br><br>«Cuando alguien reserva en tu web, <b>entra sola, sin comisión</b>.»<i>[toca «Intentar una reserva cruzada»]</i><br><br>«Y si alguien intenta la misma habitación en las mismas noches, el sistema no deja. <b>Nunca más dos huéspedes para la misma cama.</b>»<i>[toca «Recorrido por el panel real» y narra]</i><br><br>«Este es el panel real de un cliente, con los nombres de los huéspedes cambiados: calendario, reservas, limpieza, precios, tu página y pagos.»<br><br><i>[si vende en Booking o Airbnb]</i> «El channel manager conecta tus plataformas a este calendario: cuesta $50.000 más al mes y se acaban las dobles reservas. Las plataformas siguen cobrando su comisión.»" data-nota="<b>1 min 30 s.</b> Señala los colores por origen. Toca «Llega una reserva de tu página» y luego «Intentar una reserva cruzada»: ese <b>«no se puede»</b> es lo que más tranquiliza. Remata: «nunca más dos huéspedes para la misma cama». Si vende en Booking o Airbnb, señala la tarjeta del <b>channel manager</b>: «es el puente entre este calendario y tus plataformas; cuesta $50.000 más al mes y se acaban las dobles reservas». Las OTAs siguen cobrando su comisión.<br><br><b>Video del panel real (47 s):</b> toca «Recorrido por el panel real» y ve narrando cada parte; se puede pausar. Es el panel de Zielo con los nombres de huéspedes cambiados: dilo así si preguntan.">
     <div class="rotulo e e1">Reservas y calendario</div>
     <h2 class="e e2">Todo <span class="acento" data-v="aloj">tu alojamiento</span> en un solo calendario</h2>
     <div class="dos">
@@ -973,7 +977,7 @@
   </section>
 
   <!-- 9 · PRECIOS -->
-  <section class="dia" data-cap="Precios" data-tit="Planes y precios" data-nota="<b>1 min 30 s.</b> Mueve la barra a SU número de unidades para resaltar su plan. Muestra mensual y luego «Anual: pagas 10, usas 12». Remata con el medidor: sale con lo que pusiste en la calculadora de «Tu web» («con N noches más al mes» o «con N reservas directas al mes, el plan se paga solo»). Si es de Caldas, marca «Estoy en Caldas» y aparece la oferta de 6 meses. Si vende en Booking o Airbnb, toca «Sí, conectarlas»: suma el channel manager ($50.000 al mes por propiedad, sin descuento semestral ni anual).">
+  <section class="dia" data-cap="Precios" data-tit="Planes y precios" data-guion="«Hablemos de precios. Aquí <b>pagas según tu tamaño, no según lo que vendes</b>: no cobramos comisión por reserva.»<i>[mueve la barra a SUS unidades]</i><br><br>«Con tus unidades, este es tu plan. <b>Panel</b> es para cuando respondes tú; <b>Conversa</b> trae el asistente.»<i>[muestra mensual y luego anual]</i><br><br>«Mensual, sin permanencia. Y si pagas el año, <b>pagas 10 meses y usas 12</b>.»<i>[señala el medidor]</i><br><br>«Y mira: con los números que pusimos al principio, <b>el plan se paga solo</b> con esto al mes.»<br><br><i>[si es de Caldas: «Estoy en Caldas». Si vende en plataformas: «Sí, conectarlas»]</i>" data-nota="<b>1 min 30 s.</b> Mueve la barra a SU número de unidades para resaltar su plan. Muestra mensual y luego «Anual: pagas 10, usas 12». Remata con el medidor: sale con lo que pusiste en la calculadora de «Comisiones e impuesto» («con N noches más al mes» o «con N reservas directas al mes, el plan se paga solo»). Si es de Caldas, marca «Estoy en Caldas» y aparece la oferta de 6 meses. Si vende en Booking o Airbnb, toca «Sí, conectarlas»: suma el channel manager ($50.000 al mes por propiedad, sin descuento semestral ni anual).">
     <div class="rotulo e e1">Planes y precios</div>
     <h2 class="e e2">Pagas según tu tamaño, <span class="acento">no según lo que vendes</span></h2>
     <div class="planes e e3" id="planes"></div>
@@ -995,7 +999,7 @@
   </section>
 
   <!-- TUS PRIMEROS 15 DÍAS -->
-  <section class="dia oscuro" data-cap="Tu prueba" data-tit="Tus primeros 15 días" data-nota="<b>1 min.</b> Es la duda que más sale en las llamadas: «¿cuándo empiezan los 15 días?», «¿el día 16 me cobran?», «¿la cuenta la creo yo?». Recórrela de izquierda a derecha. Remarca: <b>«la cuenta la creas tú, a tu nombre, en esta llamada; nosotros te acompañamos»</b> y <b>«no se cobra nada sin que pongas tu tarjeta»</b>. Si dice que los 15 días se le van en montar todo: «por eso la dejamos lista juntos hoy, y la prueba sirve para vender de verdad».">
+  <section class="dia oscuro" data-cap="Tu prueba" data-tit="Tus primeros 15 días" data-guion="«¿Cómo funciona la prueba? Te lo muestro paso a paso, porque es lo que más nos preguntan.»<br><br>«<b>Hoy, en esta llamada, creas tu cuenta</b>: tú, a tu nombre, y nosotros te acompañamos. Cargamos tus habitaciones y tarifas. No pide tarjeta.»<br><br>«En uno o dos días tu web queda en línea y pones el enlace en Instagram, WhatsApp y tu ficha de Google. Del día 2 al 15 <b>recibes reservas de verdad</b>.»<br><br>«Los días 10 y 14 te escribimos para que elijas tu plan con tiempo. Y el día 16 decides: <b>no se cobra nada sin que pongas tu tarjeta</b>. Si no sigues, tu cuenta queda solo para consulta y tus datos se guardan.»" data-nota="<b>1 min.</b> Es la duda que más sale en las llamadas: «¿cuándo empiezan los 15 días?», «¿el día 16 me cobran?», «¿la cuenta la creo yo?». Recórrela de izquierda a derecha. Remarca: <b>«la cuenta la creas tú, a tu nombre, en esta llamada; nosotros te acompañamos»</b> y <b>«no se cobra nada sin que pongas tu tarjeta»</b>. Si dice que los 15 días se le van en montar todo: «por eso la dejamos lista juntos hoy, y la prueba sirve para vender de verdad».">
     <div class="rotulo e e1">Así funciona la prueba gratis</div>
     <h2 class="e e2">Tus primeros 15 días, <span class="acento">paso a paso</span></h2>
     <div class="ruta3d">
@@ -1011,7 +1015,7 @@
   </section>
 
   <!-- LO QUE MÁS NOS PREGUNTAN -->
-  <section class="dia" data-cap="Tus dudas" data-tit="Lo que más nos preguntan" data-nota="<b>1 a 2 min.</b> Salen de las preguntas que más se repiten en las videollamadas. No las leas todas: pregúntale <b>«¿qué te queda dando vueltas?»</b> y voltea solo esas tarjetas. Si nadie pregunta nada, voltea «¿El asistente inventa?» y «¿Tengo que dejar Booking?». Sobre la factura electrónica, sé honesto: todavía no está.">
+  <section class="dia" data-cap="Tus dudas" data-tit="Lo que más nos preguntan" data-guion="«Antes de cerrar: <b>¿qué te queda dando vueltas?</b>»<i>[voltea solo esas tarjetas]</i><br><br><i>[si no pregunta nada]</i> «Una que nos preguntan mucho: ¿el asistente inventa respuestas?»<i>[voltéala]</i> «Y otra: ¿tengo que dejar Booking o Airbnb?»<i>[voltéala]</i><br><br><i>[si pregunta por factura electrónica]</i> «<b>Todavía no la tenemos</b>; está en camino. Por ahora sigues facturando con tu sistema actual.»" data-nota="<b>1 a 2 min.</b> Salen de las preguntas que más se repiten en las videollamadas. No las leas todas: pregúntale <b>«¿qué te queda dando vueltas?»</b> y voltea solo esas tarjetas. Si nadie pregunta nada, voltea «¿El asistente inventa?» y «¿Tengo que dejar Booking?». Sobre la factura electrónica, sé honesto: todavía no está.">
     <div class="rotulo e e1">Lo que más nos preguntan</div>
     <h2 class="e e2">Tus dudas, <span class="acento">respondidas de frente</span></h2>
     <div class="faq3d" id="faq3d"></div>
@@ -1019,7 +1023,7 @@
   </section>
 
   <!-- 11 · CIERRE -->
-  <section class="dia oscuro cierre" data-cap="Empieza hoy" data-tit="Cierre" data-nota="<b>Cierre.</b> No preguntes «¿qué te pareció?». Pregunta: <b>«¿la creamos ahora?»</b>. Que escanee el QR con su celular o toque el botón. En esta misma llamada: cargan las habitaciones, publican la página y, antes de colgar, pone el enlace en su Instagram y en su perfil de Google. Sin ese paso no le llega nadie.">
+  <section class="dia oscuro cierre" data-cap="Empieza hoy" data-tit="Cierre" data-guion="«Entonces, <b>¿la creamos ahora?</b>»<i>[espera la respuesta; no preguntes «¿qué te pareció?»]</i><br><br>«Escanea este código con tu celular o toca el botón. Toma un minuto y no pide tarjeta.»<br><br>«En esta misma llamada cargamos tus habitaciones y tarifas y publicamos tu página. Y antes de colgar pones el enlace en tu Instagram y en tu perfil de Google: <b>así empiezan a llegar las reservas</b>.»<br><br><i>[si no está listo]</i> «¿Te parece si agendamos otra llamada? ¿Qué día te queda bien?»" data-nota="<b>Cierre.</b> No preguntes «¿qué te pareció?». Pregunta: <b>«¿la creamos ahora?»</b>. Que escanee el QR con su celular o toque el botón. En esta misma llamada: cargan las habitaciones, publican la página y, antes de colgar, pone el enlace en su Instagram y en su perfil de Google. Sin ese paso no le llega nadie.">
     <div class="rejilla">
       <div>
         <div class="rotulo e e1">Empieza hoy</div>
@@ -1156,7 +1160,8 @@
 <div class="panel-p" id="panelP">
   <div class="cab"><div><div class="rotulo" style="color:var(--crema)">Modo presentador</div><div class="ahora" id="pAhora"></div></div><div class="reloj-g" id="pReloj">0:00</div></div>
   <div class="rejilla">
-    <div class="caja"><h4>Qué decir</h4><div class="nota" id="pNota"></div>
+    <div class="caja"><h4>Guion · lo que dices</h4><div class="guion" id="pGuion"></div>
+      <h4 style="margin-top:22px">Consejos</h4><div class="nota" id="pNota"></div>
       <div class="ctl"><button id="pAnt">← Anterior</button><button class="ir" id="pSig">Siguiente →</button></div>
       <p class="mini" style="color:#9fb6c4;margin-top:12px">Comparte solo la ventana de la presentación. Esta ventana es para ti; las flechas del teclado también funcionan aquí.</p>
     </div>
@@ -1279,6 +1284,7 @@
     if (!esPresentador) return;
     const d = dias[actual];
     $("#pAhora").textContent = (actual + 1) + " / " + dias.length + " · " + d.dataset.tit;
+    $("#pGuion").innerHTML = d.dataset.guion || "";
     $("#pNota").innerHTML = d.dataset.nota || "";
     $("#pLista").innerHTML = dias.map((x, i) => `<button data-i="${i}" class="${i === actual ? "on" : ""}">${i + 1}. ${esc(x.dataset.tit)}<span>${(x.dataset.nota.match(/<b>([^<]+)<\/b>/) || [, ""])[1]}</span></button>`).join("");
     $$("#pLista button").forEach((b) => (b.onclick = () => ir(+b.dataset.i)));
